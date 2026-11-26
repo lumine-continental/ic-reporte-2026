@@ -3,279 +3,289 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>Dashboard Performance</title>
-
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Performance — Continental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
+    rel="stylesheet">
 
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+      border-radius: 0 !important;
+      box-shadow: none !important;
     }
 
     :root {
-      --primary: #cd001a;
-      --primary-hover: #a30015;
-      --primary-alpha: rgba(205, 0, 26, 0.1);
-      --bg: #f6f8fa;
-      --card: #ffffff;
-      --border: rgba(27, 31, 36, 0.12);
-      --border-light: rgba(27, 31, 36, 0.08);
-      --text: #57606a;
-      --text-dark: #24292f;
-      --muted: #57606a;
-      --sidebar: #ffffff;
-      --sidebar-hover: #f3f4f6;
-      --cal-bg: #ffffff;
-      --cal-sel: #cd001a;
-      --cal-range: rgba(205, 0, 26, 0.1);
-      --header-bg: #24292f;
-      --panel: #f6f8fa;
-      --radius: 8px;
-      --radius-sm: 6px;
-      --shadow-sm: 0 1px 3px rgba(27, 31, 36, 0.04);
-      --shadow-md: 0 4px 12px rgba(27, 31, 36, 0.08);
-    }
-
-    [data-theme="dark"] {
-      --primary: #cd001a;
-      --primary-hover: #ff334b;
-      --primary-alpha: rgba(205, 0, 26, 0.2);
-      --bg: #111111;
-      --card: #1c1c1c;
-      --border: #333333;
-      --border-light: rgba(255, 255, 255, 0.05);
-      --text: #a0a0a0;
-      --text-dark: #e0e0e0;
-      --muted: #888888;
-      --sidebar: #171717;
-      --sidebar-hover: #242424;
-      --cal-bg: #1c1c1c;
-      --cal-sel: #cd001a;
-      --cal-range: rgba(205, 0, 26, 0.2);
-      --header-bg: #1c1c1c;
-      --panel: #111111;
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.8);
+      --primary: #E4000B;
+      --primary-hover: #C20009;
+      --primary-soft: #FDF2F2;
+      --primary-border: #FECACA;
+      --primary-alpha: rgba(228, 0, 11, 0.08);
+      --ink: #111827;
+      --bg: #FAFAFA;
+      --card: #FFFFFF;
+      --border: #E5E7EB;
+      --border-strong: #D1D5DB;
+      --text: #374151;
+      --text-dark: #111827;
+      --muted: #6B7280;
+      --sidebar: #FFFFFF;
+      --sidebar-hover: #F9FAFB;
+      --row-hover: #F9FAFB;
+      --thead-bg: #FAFAFA;
+      --tfoot-bg: #111827;
+      --cal-bg: #FFFFFF;
+      --cal-sel: #E4000B;
+      --cal-range: #FDF2F2;
+      --panel: #FAFAFA;
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       background: var(--bg);
       color: var(--text-dark);
       height: 100vh;
       overflow: hidden;
-      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Base styles for dark mode override */
-
-    .topbar {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 0 24px;
-      height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
+    .mono,
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
-    .sidebar-header {
-      height: 60px;
-      padding: 0 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    /* Cards */
-    .kcard,
-    .cc,
-    #dpPanel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow-sm);
-      padding: 16px;
-      position: relative;
-    }
-
-    /* Buttons */
-    .nav-btn,
-    .btn-top,
-    .fsel,
-    .btn-clr,
-    #datePickerBtn,
-    .dp-btn {
-      border-radius: var(--radius-sm);
-    }
-
-    .btn-top {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: all 0.15s;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text-dark);
-      padding: 8px 16px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-top svg {
-      width: 16px;
-      height: 16px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.5;
-    }
-
-    .btn-top:hover {
-      background: var(--sidebar-hover);
-      color: var(--text-dark);
-      border-color: var(--border);
-    }
-
-    @keyframes themePulse {
-      0% {
-        box-shadow: 0 0 0 0 rgba(205, 0, 26, 0.7);
-        border-color: var(--primary);
-      }
-
-      50% {
-        box-shadow: 0 0 0 8px rgba(205, 0, 26, 0);
-        border-color: var(--primary);
-      }
-
-      100% {
-        box-shadow: 0 0 0 0 rgba(205, 0, 26, 0);
-        border-color: var(--border);
-      }
-    }
-
-    .theme-pulse {
-      animation: themePulse 1s ease-out 3;
-    }
-
-    .filterbar {
-      background: var(--bg);
-      border-bottom: 1px solid var(--border);
-      padding: 0 24px;
-      height: 48px;
-    }
-
-    .kcard .kacc {
-      display: none;
-    }
-
-
-    /* ============ UPLOAD ============ */
+    /* ============ SPLIT-SCREEN UPLOAD / ENTRY (50/50) ============ */
     #uploadScreen {
       position: fixed;
       inset: 0;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #FFFFFF;
       z-index: 100;
     }
 
-    .up-logo {
+    .up-left {
+      position: relative;
+      height: 100%;
+      background-color: #111827;
+      background-image:
+        linear-gradient(180deg, rgb(228, 0, 11, 0.58) 0%, rgba(0, 0, 0, 0.78) 100%),
+        url('https://icontinental.edu.pe/digi.icontinental.edu.pe/images/ic-boceto.jpg');
+      background-size: cover;
+      background-position: center;
+      border-right: 1px solid #1F2937;
       display: flex;
-      align-items: center;
-      gap: 12px;
+      align-items: flex-end;
+      padding: 48px;
+      overflow: hidden;
     }
 
-    .up-logo-box {
-      width: 46px;
-      height: 46px;
+    .up-left::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 6px;
+      background: #E4000B;
+      z-index: 2;
+    }
+
+    .up-left-meta {
+      position: relative;
+      z-index: 2;
+      border-left: 2px solid #E4000B;
+      padding-left: 16px;
+      color: #FFFFFF;
+    }
+
+    .up-left-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #D1D5DB;
+      margin-bottom: 8px;
+    }
+
+    .up-left-title {
+      font-family: var(--font-serif);
+      font-size: 34.5px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #FFFFFF;
+    }
+
+    .up-right {
+      background: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 48px;
+      overflow-y: auto;
     }
 
-    .up-logo-box img {
-      width: 40px;
-      height: 40px;
+    .up-form {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .up-brand-logo {
+      height: 38px;
+      width: auto;
       object-fit: contain;
-    }
-
-    .up-logo-txt strong {
       display: block;
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text-dark);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      align-self: flex-start;
     }
 
-    .up-logo-txt span {
-      font-size: 13px;
-      color: var(--muted);
+    .up-heading {
+      border-left: 6px solid #E4000B;
+      padding-left: 14px;
+    }
+
+    .up-heading h1 {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 700;
+      color: #111827;
+      line-height: 1.15;
+    }
+
+    .up-heading-tag {
+      display: inline-block;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #E4000B;
+      background: #FDF2F2;
+      border: 1px solid #FECACA;
+      padding: 3px 8px;
     }
 
     #dropZone {
-      width: 480px;
-      max-width: 92vw;
-      border: 2px dashed var(--primary);
-      border-radius: 2px;
-      padding: 44px 36px;
+      width: 100%;
+      border: 1px dashed #9CA3AF;
+      padding: 36px 24px;
       text-align: center;
       cursor: pointer;
-      background: var(--card);
-      transition: all .2s;
+      background: #FAFAFA;
+      transition: border-color 0.15s, background-color 0.15s;
     }
 
+    #dropZone:hover,
     #dropZone.over {
-      background: var(--sidebar);
-      border-color: var(--primary-hover);
+      background: #FDF2F2;
+      border-color: #E4000B;
+      border-style: solid;
     }
 
     #dropZone svg {
-      width: 46px;
-      height: 46px;
-      stroke: var(--primary);
-      margin: 0 auto 14px;
+      width: 34px;
+      height: 34px;
+      stroke: #111827;
+      margin: 0 auto 12px;
       display: block;
     }
 
+    #dropZone:hover svg,
+    #dropZone.over svg {
+      stroke: #E4000B;
+    }
+
     #dropZone p {
-      color: var(--text-dark);
-      font-size: 15px;
-      font-weight: 500;
+      color: #111827;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
       margin-bottom: 6px;
     }
 
     #dropZone small {
-      color: var(--muted);
-      font-size: 13px;
+      font-family: var(--font-mono);
+      color: #6B7280;
+      font-size: 12px;
     }
 
     .up-btn {
-      padding: 10px 22px;
-      border-radius: 2px;
-      font-size: 14px;
-      font-weight: 500;
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      border: none;
-      background: var(--primary);
-      color: #fff;
+      font-family: var(--font-sans);
+      border: 1px solid #E4000B;
+      background: #E4000B;
+      color: #FFFFFF;
+      transition: background-color 0.15s, border-color 0.15s;
     }
 
     .up-btn:hover {
-      background: var(--primary-hover);
+      background: #C20009;
+      border-color: #C20009;
+    }
+
+    #uploadError {
+      display: none;
+      background: #FDF2F2;
+      border: 1px solid #FECACA;
+      border-left: 4px solid #E4000B;
+      padding: 14px 16px;
+      color: #991B1B;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    #uploadError .up-err-title {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #E4000B;
+      margin-bottom: 6px;
+    }
+
+    #uploadError ul {
+      margin: 6px 0 0 16px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #7F1D1D;
+    }
+
+    #uploadError li {
+      margin-bottom: 3px;
     }
 
     #fileInput {
       display: none;
+    }
+
+    @media (max-width: 900px) {
+      #uploadScreen {
+        grid-template-columns: 1fr;
+      }
+
+      .up-left {
+        display: none;
+      }
     }
 
     /* ============ SHELL ============ */
@@ -287,8 +297,8 @@
 
     /* ============ SIDEBAR ============ */
     #sidebar {
-      width: 225px;
-      min-width: 225px;
+      width: 248px;
+      min-width: 248px;
       background: var(--sidebar);
       display: flex;
       flex-direction: column;
@@ -303,14 +313,14 @@
       background: var(--card);
       display: flex;
       align-items: center;
-      gap: 10px;
-      height: 48px;
+      gap: 12px;
+      height: 60px;
       flex-shrink: 0;
     }
 
     .sb-icon {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -325,18 +335,19 @@
 
     .sb-brand strong {
       display: block;
-      font-size: 15px;
-      font-weight: 600;
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-weight: 700;
       color: var(--text-dark);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      line-height: 1.2;
-      letter-spacing: -0.2px;
+      line-height: 1.15;
     }
 
     .sb-brand span {
-      font-size: 12px;
-      color: var(--text);
-      font-weight: 500;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     .sb-nav {
@@ -345,14 +356,14 @@
     }
 
     .sb-lbl {
+      font-family: var(--font-sans);
       font-size: 11px;
       font-weight: 600;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: .8px;
-      padding: 0 16px;
-      margin: 16px 0 8px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      letter-spacing: 0.08em;
+      padding: 0 20px;
+      margin: 18px 0 6px;
     }
 
     .sb-lbl:first-child {
@@ -360,22 +371,21 @@
     }
 
     .nav-btn {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-
+      font-family: var(--font-sans);
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 10px 16px;
+      padding: 10px 20px;
       cursor: pointer;
       color: var(--text);
-      font-size: 13px;
-      transition: all .15s;
-      margin-bottom: 2px;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background-color 0.12s, color 0.12s;
       border: none;
-      background: none;
+      background: transparent;
       width: 100%;
       text-align: left;
-      border-left: 2px solid transparent;
+      border-left: 3px solid transparent;
     }
 
     .nav-btn:hover {
@@ -384,11 +394,10 @@
     }
 
     .nav-btn.active {
-      background: var(--card);
+      background: var(--primary-soft);
       color: var(--primary);
       border-left-color: var(--primary);
       font-weight: 600;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
     }
 
     .nav-btn svg {
@@ -397,7 +406,7 @@
       flex-shrink: 0;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2;
+      stroke-width: 1.8;
     }
 
     .sb-foot {
@@ -406,23 +415,46 @@
     }
 
     .sb-stat {
-      background: var(--card);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 2px;
+      border-left: 2px solid var(--primary);
       padding: 10px 12px;
     }
 
     .sb-stat-lbl {
       font-size: 11px;
+      font-weight: 600;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: .6px;
+      letter-spacing: 0.06em;
       margin-bottom: 4px;
     }
 
     .sb-stat-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 14px;
       font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .sb-copy {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .sb-copy a {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: color 0.12s;
+    }
+
+    .sb-copy a:hover {
       color: var(--text-dark);
     }
 
@@ -435,11 +467,11 @@
       background: var(--bg);
     }
 
-    .topbar-old {
-      background: var(--header-bg);
-      border-bottom: none;
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
       padding: 0 24px;
-      height: 48px;
+      height: 60px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -447,43 +479,95 @@
     }
 
     .crumb {
-      font-size: 14px;
-      color: var(--text);
-      font-weight: 500;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
     }
 
     .crumb-view {
-      font-size: 15px;
-      font-weight: 600;
+      font-family: var(--font-serif);
+      font-size: 17.5px;
+      font-weight: 700;
       color: var(--text-dark);
     }
 
     .topbar-r {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .rec-badge {
-      background: var(--card);
+      background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
       padding: 6px 12px;
-      font-size: 13px;
-      color: var(--text-dark);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
     .rec-badge strong {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
       color: var(--text-dark);
+      margin-right: 4px;
     }
 
+    .btn-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-dark);
+      padding: 8px 16px;
+      height: 36px;
+    }
+
+    .btn-top svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .btn-top:hover {
+      background: var(--sidebar-hover);
+      border-color: var(--text-dark);
+    }
+
+    .btn-top.btn-dark {
+      background: var(--ink);
+      color: var(--card);
+      border-color: var(--ink);
+    }
+
+    .btn-top.btn-dark:hover {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
 
     /* ============ FILTERBAR ============ */
     .filterbar {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 0 24px;
-      height: 40px;
+      padding: 6px 24px;
+      min-height: 48px;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -492,31 +576,41 @@
     }
 
     .f-lbl {
+      font-family: var(--font-sans);
       font-size: 11px;
-      font-weight: bold;
+      font-weight: 600;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 1px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      letter-spacing: 0.06em;
     }
 
     .f-sep {
       width: 1px;
-      height: 24px;
+      height: 22px;
       background: var(--border);
     }
 
     select.fsel {
-      padding: 0 8px;
-      font-size: 12px;
-      font-weight: 600;
-      border: none;
-      background: transparent;
+      padding: 0 10px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--card);
       color: var(--text-dark);
       cursor: pointer;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      height: 32px;
+      font-family: var(--font-sans);
+      height: 34px;
       outline: none;
+    }
+
+    .filterbar select.fsel {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    .filterbar select.fsel:hover,
+    select.fsel:hover {
+      border-color: var(--border-strong);
     }
 
     select.fsel option {
@@ -529,20 +623,24 @@
     }
 
     .btn-clr {
-      padding: 0 8px;
-      font-size: 12px;
+      padding: 0 12px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
       font-weight: 600;
-      border: none;
-      background: transparent;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      background: var(--card);
       color: var(--text-dark);
       cursor: pointer;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      height: 32px;
+      height: 34px;
+      transition: all 0.12s;
     }
 
     .btn-clr:hover {
       border-color: var(--primary);
       color: var(--primary);
+      background: var(--primary-soft);
     }
 
     /* ============ DATE PICKER BUTTON ============ */
@@ -550,27 +648,24 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 0 8px;
-      height: 32px;
-      border: none;
-      border-radius: 0;
-      background: transparent;
+      padding: 0 10px;
+      height: 34px;
+      border: 1px solid var(--border);
+      background: var(--bg);
       color: var(--text-dark);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 12.5px;
+      font-weight: 500;
       cursor: pointer;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      transition: all .15s;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.12s;
       white-space: nowrap;
     }
 
-    #datePickerBtn:hover {
-      border-color: var(--primary);
-    }
-
+    #datePickerBtn:hover,
     #datePickerBtn.active {
       border-color: var(--primary);
-      background: var(--sidebar);
+      background: var(--primary-soft);
     }
 
     #datePickerBtn svg {
@@ -583,7 +678,7 @@
     }
 
     #dpLabel {
-      font-size: 13px;
+      font-size: 12px;
       color: var(--text-dark);
       font-weight: 500;
     }
@@ -604,6 +699,7 @@
     #dpOverlay {
       position: fixed;
       inset: 0;
+      background: rgba(17, 24, 39, 0.25);
       z-index: 200;
       display: none;
     }
@@ -614,32 +710,31 @@
 
     #dpPanel {
       position: fixed;
-      top: 100px;
-      left: 250px;
-      background: #fff;
-      border-radius: 2px;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, .12);
+      top: 108px;
+      left: 268px;
+      background: var(--card);
       display: flex;
       overflow: hidden;
       z-index: 201;
-      border: 1px solid var(--border);
-      min-width: 720px;
+      border: 1px solid var(--text-dark);
+      min-width: 750px;
+      padding: 0;
     }
 
-    /* Left presets */
     .dp-presets {
-      width: 180px;
-      background: var(--sidebar);
+      width: 204px;
+      background: var(--bg);
       border-right: 1px solid var(--border);
       padding: 16px 0;
       flex-shrink: 0;
     }
 
-    .dp-presets-ttl {
+    .dp-presets-ttl,
+    .dp-gran-ttl {
       font-size: 11px;
       font-weight: 600;
       color: var(--muted);
-      letter-spacing: .8px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 0 16px;
       margin-bottom: 8px;
@@ -655,9 +750,8 @@
       border: none;
       background: none;
       text-align: left;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       border-left: 3px solid transparent;
-      transition: all .1s;
     }
 
     .dp-preset-item:hover {
@@ -678,27 +772,17 @@
       margin: 12px 16px;
     }
 
-    .dp-gran-ttl {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      letter-spacing: .8px;
-      text-transform: uppercase;
-      padding: 0 16px;
-      margin-bottom: 6px;
-    }
-
     .dp-gran-item {
       display: block;
       width: 100%;
-      padding: 7px 16px;
+      padding: 6px 16px;
       font-size: 13px;
       color: var(--muted);
       cursor: pointer;
       border: none;
       background: none;
       text-align: left;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
     }
 
     .dp-gran-item.sel {
@@ -706,68 +790,61 @@
       font-weight: 600;
     }
 
-    /* Right calendar */
     .dp-cal-wrap {
       padding: 20px;
       flex: 1;
+      background: var(--cal-bg);
     }
 
     .dp-nav-row {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 16px;
     }
 
     .dp-goto-lbl {
-      font-size: 13px;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: var(--muted);
-      margin-right: 4px;
     }
 
     .dp-goto-sel {
       padding: 5px 10px;
       font-size: 13px;
-      border-radius: 2px;
       border: 1px solid var(--border);
       background: var(--card);
-      color: var(--text);
-      cursor: pointer;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      outline: none;
-    }
-
-    .dp-goto-sel option {
-      background-color: var(--card);
       color: var(--text-dark);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      outline: none;
     }
 
     .dp-nav-btn {
       width: 32px;
       height: 32px;
-      border-radius: 2px;
       border: 1px solid var(--border);
       background: var(--card);
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--muted);
-      font-size: 18px;
+      color: var(--text-dark);
+      font-size: 17px;
       margin-left: auto;
-      transition: all .15s;
     }
 
-    .dp-nav-btn:first-of-type {
-      margin-left: auto;
+    .dp-nav-btn+.dp-nav-btn {
+      margin-left: 0;
     }
 
     .dp-nav-btn:hover {
-      background: var(--sidebar);
-      color: var(--text-dark);
+      border-color: var(--primary);
+      color: var(--primary);
     }
 
-    /* Two months grid */
     .dp-months {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -775,26 +852,26 @@
     }
 
     .dp-month-ttl {
-      font-size: 15px;
-      font-weight: 600;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
       color: var(--text-dark);
       text-align: center;
-      background: transparent;
       border-bottom: 1px solid var(--border);
-      padding: 8px 0;
-      margin-bottom: 12px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      padding: 6px 0;
+      margin-bottom: 10px;
     }
 
     .dp-dow-row {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       gap: 2px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
 
     .dp-dow {
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
       text-align: center;
@@ -812,16 +889,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
-      border-radius: 2px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12.5px;
       cursor: pointer;
-      transition: all .12s;
       color: var(--text);
       user-select: none;
     }
 
     .dp-day:hover:not(.empty):not(.disabled) {
-      background: var(--sidebar);
+      background: var(--row-hover);
       color: var(--text-dark);
     }
 
@@ -830,55 +907,41 @@
     }
 
     .dp-day.disabled {
-      color: #C8D0DC;
+      color: var(--border-strong);
       cursor: default;
     }
 
     .dp-day.in-range {
       background: var(--cal-range);
-      border-radius: 0;
       color: var(--primary);
     }
 
     .dp-day.range-start,
-    .dp-day.range-end {
+    .dp-day.range-end,
+    .dp-day.single-sel {
       background: var(--cal-sel);
-      color: #fff;
-      border-radius: 2px;
+      color: #FFFFFF;
       font-weight: 600;
-    }
-
-    .dp-day.range-start.in-range {
-      border-radius: 2px 0 0 2px;
-    }
-
-    .dp-day.range-end.in-range {
-      border-radius: 0 2px 2px 0;
     }
 
     .dp-day.today {
-      font-weight: 600;
-      color: var(--cal-sel);
+      font-weight: 700;
+      color: var(--primary);
+      border: 1px solid var(--primary);
     }
 
-    .dp-day.single-sel {
-      background: var(--cal-sel);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    /* Footer */
     .dp-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-top: 16px;
-      padding-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid var(--border);
     }
 
     .dp-footer-info {
-      font-size: 13px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
       color: var(--muted);
     }
 
@@ -888,37 +951,35 @@
 
     .dp-footer-btns {
       display: flex;
-      gap: 10px;
+      gap: 8px;
     }
 
     .dp-btn {
-      padding: 7px 18px;
-      border-radius: 2px;
-      font-size: 13px;
-      font-weight: 500;
+      padding: 8px 18px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-family: var(--font-sans);
       border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      transition: all .15s;
+      background: var(--card);
+      color: var(--text-dark);
     }
 
     .dp-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+      border-color: var(--text-dark);
     }
 
     .dp-btn.prim {
       background: var(--primary);
-      color: #fff;
+      color: #FFFFFF;
       border-color: var(--primary);
     }
 
     .dp-btn.prim:hover {
       background: var(--primary-hover);
       border-color: var(--primary-hover);
-      color: #fff;
     }
 
     /* ============ CONTENT ============ */
@@ -940,48 +1001,57 @@
     .view-hdr {
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       margin-bottom: 20px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
+      padding-bottom: 14px;
+    }
+
+    .view-hdr-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
     .view-ttl {
-      font-size: 26px;
-      font-weight: normal;
+      font-family: var(--font-serif);
+      font-size: 26.5px;
+      font-weight: 700;
       color: var(--text-dark);
-      font-family: "Georgia", "Times New Roman", serif;
+      border-left: 6px solid var(--primary);
+      padding-left: 14px;
+      line-height: 1.15;
     }
 
     .vbadge {
-      font-size: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: .5px;
-      padding: 4px 12px;
-      border-radius: 2px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
       border: 1px solid var(--border);
-    }
-
-    .vb-navy {
-      background: rgba(0, 0, 0, .02);
-      color: var(--text-dark);
-    }
-
-    .vb-red {
-      background: rgba(0, 90, 158, .05);
-      color: var(--primary);
-    }
-
-    .vb-teal {
-      background: rgba(96, 94, 92, .05);
-      color: var(--muted);
-    }
-
-    .vb-amber {
-      background: rgba(138, 136, 134, .05);
+      background: var(--card);
       color: var(--text);
     }
 
+    .vb-navy,
+    .vb-teal,
+    .vb-amber {
+      background: var(--card);
+      color: var(--text-dark);
+      border-color: var(--border);
+    }
+
+    .vb-red,
+    .vb-accent {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary-border);
+    }
+
+    /* ============ KPI GRID ============ */
     .krow {
       display: grid;
       gap: 16px;
@@ -1000,47 +1070,56 @@
       grid-template-columns: repeat(3, 1fr);
     }
 
+    .krow.c2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .kcard {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      border-left: 2px solid var(--ink);
+      padding: 16px 18px;
       position: relative;
       overflow: hidden;
     }
 
-    .kacc {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
+    .kcard.kcard-accent {
+      border-left: 2px solid var(--primary);
+    }
+
+    .kcard .kacc {
+      display: none;
     }
 
     .klbl {
-      font-size: 11px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
       font-weight: 600;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.06em;
       margin-bottom: 10px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     }
 
     .kval {
-      font-size: 28px;
-      font-weight: normal;
+      font-family: var(--font-serif);
+      font-size: 33px;
+      font-weight: 700;
       color: var(--text-dark);
-      line-height: 1;
+      line-height: 1.05;
       margin-bottom: 6px;
-      font-family: "Georgia", "Times New Roman", serif;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
     }
 
     .ksub {
-      font-size: 13px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       color: var(--muted);
+      font-variant-numeric: tabular-nums;
     }
 
+    /* ============ CHART & DATA CONTAINERS ============ */
     .cgrid {
       display: grid;
       gap: 16px;
@@ -1055,30 +1134,70 @@
       grid-template-columns: 1fr 1fr 1fr;
     }
 
+    .cgrid.c1 {
+      grid-template-columns: 1fr;
+    }
+
     .cc {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
+      padding: 18px 20px;
+      position: relative;
     }
 
     .cc-ttl {
-      font-size: 11px;
-      font-weight: bold;
-      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text-dark);
       text-transform: uppercase;
+      border-left: 3px solid var(--primary);
+      padding-left: 10px;
+      padding-bottom: 2px;
+      margin-bottom: 14px;
+    }
+
+    .cc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    .cc-head .cc-ttl {
+      margin-bottom: 0;
     }
 
     .cc-sub {
-      font-size: 11px;
-      font-style: italic;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       color: var(--muted);
-      margin-top: 6px;
-      margin-bottom: 14px;
+      margin-top: 4px;
       display: block;
+    }
+
+    .av-filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding: 12px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--primary);
+    }
+
+    .av-inline-filters {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
     }
 
     .scroll-ch {
@@ -1086,130 +1205,252 @@
       overflow-x: hidden;
     }
 
-    .scroll-ch::-webkit-scrollbar {
-      width: 4px;
-    }
-
-    .scroll-ch::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: var(--radius-sm);
-    }
-
     .ch-fix {
       position: relative;
     }
 
+    /* ============ FUNNEL BARS (8px MINIMALIST) ============ */
     .flist {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding-top: 6px;
+      gap: 14px;
+      padding-top: 4px;
     }
 
     .frow {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .flbl {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--muted);
-      width: 115px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      width: 136px;
       flex-shrink: 0;
     }
 
     .ftrack {
       flex: 1;
-      height: 28px;
-      background: var(--bg);
-      border-radius: 2px;
+      height: 8px;
+      background: var(--border);
       overflow: hidden;
     }
 
     .ffill {
       height: 100%;
-      border-radius: 2px;
-      display: flex;
-      align-items: center;
-      padding: 0 10px;
-      min-width: 36px;
-    }
-
-    .ffill span {
-      font-size: 12px;
-      font-weight: 600;
-      color: #fff;
-      white-space: nowrap;
+      min-width: 2px;
     }
 
     .fcount {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 14px;
       font-weight: 600;
       color: var(--text-dark);
-      width: 40px;
+      width: 64px;
       text-align: right;
       flex-shrink: 0;
     }
 
+    /* ============ LEGENDS ============ */
     .leg {
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .leg-item {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      color: var(--muted);
+      color: var(--text);
+    }
+
+    .leg-item strong {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--text-dark);
     }
 
     .leg-sq {
-      width: 12px;
-      height: 12px;
-      border-radius: 2px;
+      width: 10px;
+      height: 10px;
       flex-shrink: 0;
     }
 
-    .geo-table {
+    /* ============ INSTITUTIONAL DATA TABLES ============ */
+    .geo-table,
+    .tb-avd,
+    .tb-avf,
+    .tb-avfm {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 13.5px;
+      background: var(--card);
+    }
+
+    .tb-avd {
+      min-width: 900px;
+      text-align: center;
+    }
+
+    .tb-avf,
+    .tb-avfm {
+      min-width: 760px;
+      text-align: center;
+    }
+
+    .geo-table th,
+    .tb-avd th,
+    .tb-avf th,
+    .tb-avfm th {
+      background: var(--thead-bg);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 11px 12px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tb-avd th,
+    .tb-avd td,
+    .tb-avf th,
+    .tb-avf td,
+    .tb-avfm th,
+    .tb-avfm td {
+      border: 1px solid var(--border);
     }
 
     .geo-table th {
       text-align: left;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      padding: 8px 12px;
-      border-bottom: 2px solid var(--border);
     }
 
-    .geo-table td {
-      padding: 10px 12px;
+    .geo-table td,
+    .tb-avd td,
+    .tb-avf td,
+    .tb-avfm td {
+      padding: 11px 12px;
       border-bottom: 1px solid var(--border);
-      color: var(--text);
+      color: var(--text-dark);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
     }
 
-    .geo-table tr:last-child td {
-      border-bottom: none;
+    .geo-table td:first-child,
+    .geo-table td.td-label,
+    .tb-avd td:first-child,
+    .tb-avd td.td-label,
+    .tb-avf td:first-child,
+    .tb-avfm td:first-child {
+      font-family: var(--font-sans);
+      font-size: 13.5px;
     }
 
-    .geo-table tr:hover td {
-      background: var(--bg);
+    .td-rank {
+      font-family: var(--font-mono) !important;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px !important;
+      font-weight: 600;
+      color: var(--muted) !important;
+      text-align: center;
+      width: 52px;
+    }
+
+    .geo-table tbody tr:hover td,
+    .tb-avd tbody tr:hover td,
+    .tb-avf tbody tr:hover td,
+    .tb-avfm tbody tr:hover td {
+      background: var(--row-hover);
+    }
+
+    .geo-mini-track {
+      width: 100%;
+      height: 8px;
+      background: var(--border);
     }
 
     .geo-mini {
-      height: 12px;
-      border-radius: 2px;
+      height: 8px;
       background: var(--primary);
+    }
+
+    .tb-avd tfoot td {
+      background: var(--tfoot-bg);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tb-avf td.disabled,
+    .tb-avf tbody tr:hover td.disabled {
+      background: var(--thead-bg);
+      color: var(--muted) !important;
+    }
+
+    .tb-avf th:last-child,
+    .tb-avf td:last-child {
+      background: var(--tfoot-bg);
+      color: #FFFFFF !important;
+      font-weight: 600;
+    }
+
+    .tb-avf tbody tr:hover td:last-child {
+      background: #1F2937;
+      color: #FFFFFF !important;
+    }
+
+    .tb-avfm td:nth-child(2) {
+      background: var(--tfoot-bg) !important;
+      color: #FFFFFF !important;
+      font-weight: 600;
+    }
+
+    .tb-avfm tbody tr:hover td:nth-child(2) {
+      background: #1F2937 !important;
+      color: #FFFFFF !important;
+    }
+
+    .avd-meta-in {
+      background: var(--bg);
+      color: var(--text-dark);
+      border: 1px solid var(--border);
+      width: 68px;
+      padding: 5px 6px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .avd-meta-in:focus {
+      border-color: var(--primary);
+      background: var(--card);
+    }
+
+    .sub-table-title {
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      border-left: 3px solid var(--primary);
+      padding-left: 10px;
+      margin-bottom: 10px;
     }
 
     ::-webkit-scrollbar {
@@ -1222,37 +1463,43 @@
     }
 
     ::-webkit-scrollbar-thumb {
-      background: var(--border);
-      border-radius: var(--radius-sm);
+      background: var(--border-strong);
     }
   </style>
 </head>
 
 <body>
 
-  <!-- UPLOAD -->
+  <!-- UPLOAD (SPLIT-SCREEN 50/50) -->
   <div id="uploadScreen">
-    <div class="up-logo">
-      <div class="up-logo-box">
-        <img src="https://icontinental.edu.pe/wp-content/uploads/2020/07/favico.png" alt="Logo">
-      </div>
-      <div class="up-logo-txt">
-        <strong>Dashboard Reporte IC</strong>
-        <span>Instituto &amp; Escuela Superior Continental</span>
+    <div class="up-left">
+      <div class="up-left-meta">
+        <div class="up-left-kicker">Instituto &amp; Escuela Continental</div>
+        <div class="up-left-title">Performance Marketing<br>Digital Report</div>
       </div>
     </div>
-    <div id="dropZone">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
-        <polyline points="14 2 14 8 20 8" />
-        <line x1="12" y1="18" x2="12" y2="12" />
-        <polyline points="9 15 12 12 15 15" />
-      </svg>
-      <p>Arrastra tu Excel aquí o haz clic para seleccionar</p>
-      <small>CRM → Descarga tu reporte → Excel (.xlsx)</small>
+    <div class="up-right">
+      <div class="up-form">
+        <img class="up-brand-logo" src="images/continental.png" alt="Continental">
+        <div class="up-heading">
+          <h1>Dashboard Reporte IC</h1>
+          <span class="up-heading-tag">DYNAMICS 365 · XLSX</span>
+        </div>
+        <div id="dropZone">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M14 2H6v20h12V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="12" y1="18" x2="12" y2="12" />
+            <polyline points="9 15 12 12 15 15" />
+          </svg>
+          <p>Arrastra el archivo Excel aquí</p>
+          <small>.xlsx / .xls</small>
+        </div>
+        <div id="uploadError" role="alert"></div>
+        <button class="up-btn" id="btnSelect">Seleccionar archivo</button>
+        <input type="file" id="fileInput" accept=".xlsx,.xls">
+      </div>
     </div>
-    <button class="up-btn" id="btnSelect">Seleccionar archivo</button>
-    <input type="file" id="fileInput" accept=".xlsx,.xls">
   </div>
 
   <!-- DATE PICKER OVERLAY -->
@@ -1313,9 +1560,9 @@
   <div id="app" style="display:none;">
     <aside id="sidebar">
       <div class="sb-head">
-        <div class="sb-icon"><img src="https://icontinental.edu.pe/wp-content/uploads/2020/07/favico.png" alt="Logo">
+        <div class="sb-icon"><img src="images/continental.png" alt="Continental">
         </div>
-        <div class="sb-brand"><strong>iContinental</strong><span>Performance Marketing</span></div>
+        <div class="sb-brand"><strong>iContinental</strong><span>Performance</span></div>
       </div>
       <nav class="sb-nav">
         <div class="sb-lbl">General</div>
@@ -1370,34 +1617,24 @@
           <div class="sb-stat-lbl">Base cargada</div>
           <div class="sb-stat-val" id="sbRec">— registros</div>
         </div>
-        <div style="margin-top: 16px; font-size: 11px; text-align: center;">
-          <a href="https://lumine.pe" target="_blank"
-            style="color: var(--muted); text-decoration: none; transition: color 0.15s;"
-            onmouseover="this.style.color='var(--text-dark)'" onmouseout="this.style.color='var(--muted)'">&copy; 2026 -
-            Derechos reservados</a>
+        <div class="sb-copy">
+          <a href="https://lumine.pe" target="_blank" rel="noopener">&copy; 2026 — Derechos reservados</a>
         </div>
       </div>
     </aside>
 
     <div id="main">
       <div class="topbar">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <span class="crumb">Dashboard /</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="crumb">DASHBOARD /</span>
           <span class="crumb-view" id="topView">Resumen general</span>
         </div>
 
         <div class="topbar-r">
-          <div class="rec-badge"><strong id="recN">0</strong> registros filtrados</div>
-          <button class="btn-top" id="btnThemeToggle" title="Cambiar tema">
-            <svg viewBox="0 0 24 24" width="16" height="16">
-              <path
-                d="M12 21.5a9.5 9.5 0 110-19 9.5 9.5 0 010 19zm0-18a8.5 8.5 0 100 17 8.5 8.5 0 000-17zM12 19V5a7 7 0 010 14z"
-                fill="currentColor" />
-            </svg>
-          </button>
-          <button class="btn-top" id="btnReUp">
-            <svg viewBox="0 0 24 24" width="16" height="16">
-              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+          <div class="rec-badge"><strong id="recN">0</strong> registros</div>
+          <button class="btn-top btn-dark" id="btnReUp">
+            <svg viewBox="0 0 24 24" width="15" height="15">
+              <path d="M21 15v4H3v-4" />
               <polyline points="17 8 12 3 7 8" />
               <line x1="12" y1="3" x2="12" y2="15" />
             </svg>
@@ -1408,12 +1645,12 @@
       </div>
 
       <div class="filterbar">
-        <span class="f-lbl">Filtros:</span>
+        <span class="f-lbl">Filtros</span>
         <div class="f-sep"></div>
         <!-- Date picker trigger -->
         <button id="datePickerBtn">
           <svg viewBox="0 0 24 24">
-            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <rect x="3" y="4" width="18" height="18" />
             <line x1="16" y1="2" x2="16" y2="6" />
             <line x1="8" y1="2" x2="8" y2="6" />
             <line x1="3" y1="10" x2="21" y2="10" />
@@ -1450,70 +1687,62 @@
 
         <!-- RESUMEN -->
         <div id="view-resumen" class="view active">
-          <div class="view-hdr"><span class="view-ttl">Resumen general</span><span class="vbadge vb-navy">Instituto y
-              Escuela</span></div>
+          <div class="view-hdr">
+            <span class="view-ttl">Resumen general</span>
+            <span class="vbadge vb-accent">INSTITUTO · ESCUELA</span>
+          </div>
           <div class="krow c5">
-            <div class="kcard">
+            <div class="kcard kcard-accent">
               <div class="klbl">Total oportunidades</div>
               <div class="kval" id="k-tot">—</div>
-              <div class="ksub">Registros cargados</div>
             </div>
             <div class="kcard">
               <div class="klbl">Activos</div>
               <div class="kval" id="k-act">—</div>
-              <div class="ksub">En proceso</div>
             </div>
             <div class="kcard">
               <div class="klbl">Inactivos</div>
               <div class="kval" id="k-ina">—</div>
-              <div class="ksub">Fuera de proceso</div>
             </div>
-            <div class="kcard">
+            <div class="kcard kcard-accent">
               <div class="klbl">Matriculados</div>
               <div class="kval" id="k-mat">—</div>
-              <div class="ksub">Conversión final</div>
             </div>
             <div class="kcard">
               <div class="klbl">Tasa conversión</div>
               <div class="kval" id="k-conv">—</div>
-              <div class="ksub">Opp → matrícula</div>
             </div>
           </div>
           <div class="cgrid c2">
             <div class="cc">
               <div class="cc-ttl">Embudo de conversión</div>
-              <div class="cc-sub">Distribución por etapa del funnel</div>
               <div class="flist" id="funnelViz"></div>
             </div>
             <div class="cc">
               <div class="cc-ttl">Canal de captación</div>
-              <div class="cc-sub">Distribución por tipo de canal</div>
               <div class="leg" id="leg-r-canal"></div>
-              <div class="ch-fix" style="height:150px"><canvas id="ch-r-canal" role="img"
+              <div class="ch-fix" style="height:160px"><canvas id="ch-r-canal" role="img"
                   aria-label="Canal captación">Canal</canvas></div>
             </div>
           </div>
           <div class="cgrid" style="grid-template-columns:2fr 1fr 1fr">
             <div class="cc">
               <div class="cc-ttl">Top programas</div>
-              <div class="cc-sub">Número de oportunidades por programa</div>
-              <div class="scroll-ch" style="max-height:220px;">
+              <div class="scroll-ch" style="max-height:240px;">
                 <div class="ch-fix" id="wrap-r-prog"><canvas id="ch-r-prog" role="img"
                     aria-label="Top programas">Programas</canvas></div>
               </div>
             </div>
             <div class="cc">
               <div class="cc-ttl">Modalidad</div>
-              <div class="cc-sub">&nbsp;</div>
               <div class="leg" id="leg-r-mod"></div>
-              <div class="ch-fix" style="height:140px"><canvas id="ch-r-mod" role="img"
+              <div class="ch-fix" style="height:150px"><canvas id="ch-r-mod" role="img"
                   aria-label="Modalidad">Modalidad</canvas></div>
             </div>
             <div class="cc">
               <div class="cc-ttl">Género</div>
-              <div class="cc-sub">&nbsp;</div>
               <div class="leg" id="leg-r-gen"></div>
-              <div class="ch-fix" style="height:140px"><canvas id="ch-r-gen" role="img"
+              <div class="ch-fix" style="height:150px"><canvas id="ch-r-gen" role="img"
                   aria-label="Género">Género</canvas></div>
             </div>
           </div>
@@ -1521,49 +1750,44 @@
 
         <!-- CAPTACIÓN -->
         <div id="view-captacion" class="view">
-          <div class="view-hdr"><span class="view-ttl">Captación</span><span class="vbadge vb-navy">Oportunidades</span>
+          <div class="view-hdr">
+            <span class="view-ttl">Captación</span>
+            <span class="vbadge vb-accent">OPORTUNIDADES</span>
           </div>
           <div class="krow c4">
-            <div class="kcard">
+            <div class="kcard kcard-accent">
               <div class="klbl">Total oportunidades</div>
               <div class="kval" id="kc-tot">—</div>
-              <div class="ksub">Todos los registros</div>
             </div>
             <div class="kcard">
               <div class="klbl">Activos</div>
               <div class="kval" id="kc-act">—</div>
-              <div class="ksub">Status activo</div>
             </div>
             <div class="kcard">
               <div class="klbl">Engagement</div>
               <div class="kval" id="kc-eng">—</div>
-              <div class="ksub">En etapa engagement</div>
             </div>
             <div class="kcard">
               <div class="klbl">Preinscrito</div>
               <div class="kval" id="kc-pre">—</div>
-              <div class="ksub">En preinscripción</div>
             </div>
           </div>
           <div class="cgrid c2">
             <div class="cc">
               <div class="cc-ttl">Estado del funnel</div>
-              <div class="cc-sub">Conteo por etapa</div>
-              <div class="ch-fix" style="height:180px"><canvas id="ch-c-funnel" role="img"
+              <div class="ch-fix" style="height:190px"><canvas id="ch-c-funnel" role="img"
                   aria-label="Estado funnel">Funnel</canvas></div>
             </div>
             <div class="cc">
               <div class="cc-ttl">Canal de origen</div>
-              <div class="cc-sub">Por tipo de canal</div>
               <div class="leg" id="leg-c-canal"></div>
-              <div class="ch-fix" style="height:150px"><canvas id="ch-c-canal" role="img"
+              <div class="ch-fix" style="height:160px"><canvas id="ch-c-canal" role="img"
                   aria-label="Canal">Canal</canvas></div>
             </div>
           </div>
           <div class="cgrid c2">
             <div class="cc">
               <div class="cc-ttl">Top 10 programas</div>
-              <div class="cc-sub">Oportunidades por programa académico</div>
               <div class="scroll-ch" style="max-height:280px;">
                 <div class="ch-fix" id="wrap-c-prog"><canvas id="ch-c-prog" role="img"
                     aria-label="Top programas">Programas</canvas></div>
@@ -1571,7 +1795,6 @@
             </div>
             <div class="cc">
               <div class="cc-ttl">Origen detallado</div>
-              <div class="cc-sub">Top 10 fuentes de captación</div>
               <div class="scroll-ch" style="max-height:280px;">
                 <div class="ch-fix" id="wrap-c-origen"><canvas id="ch-c-origen" role="img"
                     aria-label="Origen">Origen</canvas></div>
@@ -1581,22 +1804,19 @@
           <div class="cgrid c3">
             <div class="cc">
               <div class="cc-ttl">Modalidad</div>
-              <div class="cc-sub">&nbsp;</div>
               <div class="leg" id="leg-c-mod"></div>
-              <div class="ch-fix" style="height:130px"><canvas id="ch-c-mod" role="img"
+              <div class="ch-fix" style="height:140px"><canvas id="ch-c-mod" role="img"
                   aria-label="Modalidad">Modalidad</canvas></div>
             </div>
             <div class="cc">
               <div class="cc-ttl">Tipo de oportunidad</div>
-              <div class="cc-sub">&nbsp;</div>
               <div class="leg" id="leg-c-tipo"></div>
-              <div class="ch-fix" style="height:130px"><canvas id="ch-c-tipo" role="img" aria-label="Tipo">Tipo</canvas>
+              <div class="ch-fix" style="height:140px"><canvas id="ch-c-tipo" role="img" aria-label="Tipo">Tipo</canvas>
               </div>
             </div>
             <div class="cc">
               <div class="cc-ttl">Por periodo</div>
-              <div class="cc-sub">&nbsp;</div>
-              <div class="ch-fix" style="height:150px"><canvas id="ch-c-periodo" role="img"
+              <div class="ch-fix" style="height:160px"><canvas id="ch-c-periodo" role="img"
                   aria-label="Periodo">Periodo</canvas></div>
             </div>
           </div>
@@ -1604,34 +1824,31 @@
 
         <!-- COMERCIAL -->
         <div id="view-comercial" class="view">
-          <div class="view-hdr"><span class="view-ttl">Comercial</span><span class="vbadge vb-red">Matriculados</span>
+          <div class="view-hdr">
+            <span class="view-ttl">Comercial</span>
+            <span class="vbadge vb-accent">MATRICULADOS</span>
           </div>
           <div class="krow c4">
-            <div class="kcard">
+            <div class="kcard kcard-accent">
               <div class="klbl">Matriculados</div>
               <div class="kval" id="kcom-mat">—</div>
-              <div class="ksub">Conversión final</div>
             </div>
             <div class="kcard">
               <div class="klbl">Ingresantes</div>
               <div class="kval" id="kcom-ing">—</div>
-              <div class="ksub">Pre-matrícula</div>
             </div>
             <div class="kcard">
               <div class="klbl">Postulantes</div>
               <div class="kval" id="kcom-post">—</div>
-              <div class="ksub">En postulación</div>
             </div>
             <div class="kcard">
               <div class="klbl">Preinscritos</div>
               <div class="kval" id="kcom-pre">—</div>
-              <div class="ksub">En preinscripción</div>
             </div>
           </div>
           <div class="cgrid c2">
             <div class="cc">
               <div class="cc-ttl">Base asignada</div>
-              <div class="cc-sub">Funnel comercial por asesor</div>
               <div class="scroll-ch" style="max-height:250px;">
                 <div class="ch-fix" id="wrap-com-base"><canvas id="ch-com-base" role="img"
                     aria-label="Base asignada">Base</canvas></div>
@@ -1639,7 +1856,6 @@
             </div>
             <div class="cc">
               <div class="cc-ttl">Canal — matriculados</div>
-              <div class="cc-sub">Distribución por canal</div>
               <div class="leg" id="leg-com-canal"></div>
               <div class="ch-fix" style="height:185px"><canvas id="ch-com-canal" role="img"
                   aria-label="Canal matriculados">Canal</canvas></div>
@@ -1648,7 +1864,6 @@
           <div class="cgrid c2">
             <div class="cc">
               <div class="cc-ttl">Usuario de preinscripción</div>
-              <div class="cc-sub">Gestión por asesor</div>
               <div class="scroll-ch" style="max-height:230px;">
                 <div class="ch-fix" id="wrap-com-userpre"><canvas id="ch-com-userpre" role="img"
                     aria-label="Usuario preinscripción">Usuario pre</canvas></div>
@@ -1656,7 +1871,6 @@
             </div>
             <div class="cc">
               <div class="cc-ttl">Razón para el estado</div>
-              <div class="cc-sub">Distribución por resultado</div>
               <div class="leg" id="leg-com-razon"></div>
               <div class="ch-fix" style="height:175px"><canvas id="ch-com-razon" role="img"
                   aria-label="Razón estado">Razón</canvas></div>
@@ -1665,13 +1879,11 @@
           <div class="cgrid c2">
             <div class="cc">
               <div class="cc-ttl">Rango de edades</div>
-              <div class="cc-sub">Distribución de prospectos</div>
               <div class="ch-fix" style="height:175px"><canvas id="ch-com-edad" role="img"
                   aria-label="Rango edades">Edades</canvas></div>
             </div>
             <div class="cc">
               <div class="cc-ttl">Usuario bidireccional</div>
-              <div class="cc-sub">Gestión por asesor</div>
               <div class="scroll-ch" style="max-height:175px;">
                 <div class="ch-fix" id="wrap-com-bidir"><canvas id="ch-com-bidir" role="img"
                     aria-label="Usuario bidireccional">Bidir</canvas></div>
@@ -1682,43 +1894,43 @@
 
         <!-- GEOGRAFÍA -->
         <div id="view-geografia" class="view">
-          <div class="view-hdr"><span class="view-ttl">Geografía</span><span class="vbadge vb-teal">Distribución
-              regional</span></div>
+          <div class="view-hdr">
+            <span class="view-ttl">Geografía</span>
+            <span class="vbadge vb-accent">DISTRIBUCIÓN REGIONAL</span>
+          </div>
           <div class="krow c2">
-            <div class="kcard">
+            <div class="kcard kcard-accent">
               <div class="klbl">Departamentos activos</div>
               <div class="kval" id="kg-deptos">—</div>
-              <div class="ksub">Con al menos 1 oportunidad</div>
             </div>
             <div class="kcard">
               <div class="klbl">Principal departamento</div>
-              <div class="kval" id="kg-top" style="font-size:16px;">—</div>
+              <div class="kval" id="kg-top" style="font-size:23.5px;">—</div>
               <div class="ksub" id="kg-top-n">— oportunidades</div>
             </div>
           </div>
           <div class="cgrid c1">
             <div class="cc">
               <div class="cc-ttl">Oportunidades por departamento</div>
-              <div class="cc-sub">Todos los departamentos registrados</div>
               <div class="scroll-ch" style="max-height:320px;">
                 <div class="ch-fix" id="wrap-g-depto"><canvas id="ch-g-depto" role="img"
                     aria-label="Por departamento">Departamento</canvas></div>
               </div>
             </div>
           </div>
-          <div class="cc" style="margin-bottom:12px;">
+          <div class="cc" style="margin-bottom:16px;">
             <div class="cc-ttl">Detalle por departamento</div>
-            <div class="cc-sub">Oportunidades y conversión</div>
-            <div style="overflow-x:auto;margin-top:8px;">
+            <div style="overflow-x:auto;">
               <table class="geo-table">
                 <thead>
                   <tr>
+                    <th style="width:48px; text-align:center;">#</th>
                     <th>Departamento</th>
-                    <th>Oportunidades</th>
-                    <th>%</th>
-                    <th>Activos</th>
-                    <th>Matriculados</th>
-                    <th>Distribución</th>
+                    <th style="text-align:right;">Oportunidades</th>
+                    <th style="text-align:right;">%</th>
+                    <th style="text-align:right;">Activos</th>
+                    <th style="text-align:right;">Matriculados</th>
+                    <th style="width:140px;">Distribución</th>
                   </tr>
                 </thead>
                 <tbody id="geo-tbody"></tbody>
@@ -1730,34 +1942,31 @@
 
         <!-- BIDIRECCIONAL -->
         <div id="view-bidireccional" class="view">
-          <div class="view-hdr"><span class="view-ttl">Bidireccional</span><span class="vbadge vb-amber">Gestión de
-              usuarios</span></div>
+          <div class="view-hdr">
+            <span class="view-ttl">Bidireccional</span>
+            <span class="vbadge vb-accent">GESTIÓN USUARIOS</span>
+          </div>
           <div class="krow c4">
-            <div class="kcard">
+            <div class="kcard kcard-accent">
               <div class="klbl">Con gestión bidir.</div>
               <div class="kval" id="kb-total">—</div>
-              <div class="ksub">Oportunidades gestionadas</div>
             </div>
             <div class="kcard">
               <div class="klbl">Sin gestión bidir.</div>
               <div class="kval" id="kb-sin">—</div>
-              <div class="ksub">Sin usuario asignado</div>
             </div>
             <div class="kcard">
               <div class="klbl">Usuarios activos</div>
               <div class="kval" id="kb-users">—</div>
-              <div class="ksub">Asesores bidireccionales</div>
             </div>
             <div class="kcard">
               <div class="klbl">Promedio por usuario</div>
               <div class="kval" id="kb-prom">—</div>
-              <div class="ksub">Opp por asesor bidir.</div>
             </div>
           </div>
           <div class="cgrid c2">
             <div class="cc">
               <div class="cc-ttl">Oportunidades por usuario bidireccional</div>
-              <div class="cc-sub">Total de oportunidades creadas por asesor</div>
               <div class="scroll-ch" style="max-height:260px;">
                 <div class="ch-fix" id="wrap-b-users"><canvas id="ch-b-users" role="img"
                     aria-label="Usuarios bidireccionales">Bidir users</canvas></div>
@@ -1765,7 +1974,6 @@
             </div>
             <div class="cc">
               <div class="cc-ttl">Cobertura bidireccional</div>
-              <div class="cc-sub">Con vs sin gestión bidireccional</div>
               <div class="leg" id="leg-b-cob"></div>
               <div class="ch-fix" style="height:200px"><canvas id="ch-b-cob" role="img"
                   aria-label="Cobertura bidireccional">Cobertura</canvas></div>
@@ -1774,13 +1982,11 @@
           <div class="cgrid c2">
             <div class="cc">
               <div class="cc-ttl">Estado funnel — con gestión bidir.</div>
-              <div class="cc-sub">Distribución de etapas en oportunidades gestionadas</div>
               <div class="ch-fix" style="height:200px"><canvas id="ch-b-funnel" role="img"
                   aria-label="Funnel bidireccional">Funnel bidir</canvas></div>
             </div>
             <div class="cc">
               <div class="cc-ttl">Canal — con gestión bidir.</div>
-              <div class="cc-sub">Origen de oportunidades bidireccionales</div>
               <div class="leg" id="leg-b-canal"></div>
               <div class="ch-fix" style="height:175px"><canvas id="ch-b-canal" role="img" aria-label="Canal bidir">Canal
                   bidir</canvas></div>
@@ -1788,18 +1994,18 @@
           </div>
           <div class="cc">
             <div class="cc-ttl">Detalle por usuario bidireccional</div>
-            <div class="cc-sub">Oportunidades, estados y actividad de cada asesor</div>
-            <div style="overflow-x:auto;margin-top:8px;">
+            <div style="overflow-x:auto;">
               <table class="geo-table">
                 <thead>
                   <tr>
+                    <th style="width:48px; text-align:center;">#</th>
                     <th>Usuario bidireccional</th>
-                    <th>Total opp.</th>
-                    <th>Activos</th>
-                    <th>Engagement</th>
-                    <th>Matriculados</th>
+                    <th style="text-align:right;">Total opp.</th>
+                    <th style="text-align:right;">Activos</th>
+                    <th style="text-align:right;">Engagement</th>
+                    <th style="text-align:right;">Matriculados</th>
                     <th>Canal principal</th>
-                    <th>Distribución</th>
+                    <th style="width:140px;">Distribución</th>
                   </tr>
                 </thead>
                 <tbody id="bidir-tbody"></tbody>
@@ -1810,33 +2016,31 @@
 
         <!-- AVANCE POR SEMANAS -->
         <div id="view-avance" class="view">
-          <div class="view-hdr"><span class="view-ttl">Avance de Leads</span><span class="vbadge vb-navy"
-              style="margin-left:8px;">META VS REAL</span></div>
+          <div class="view-hdr">
+            <span class="view-ttl">Avance de Leads</span>
+            <span class="vbadge vb-accent">META VS REAL</span>
+          </div>
 
           <!-- Filter bar specific to AVANCE -->
-          <div class="cc" style="margin-bottom: 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-            <div class="f-lbl">VISTA:</div>
-            <select id="av-vista" class="fsel"
-              style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+          <div class="av-filter-bar">
+            <div class="f-lbl">Vista</div>
+            <select id="av-vista" class="fsel">
               <option value="Instituto">Instituto</option>
               <option value="Escuela">Escuela</option>
             </select>
-            <select id="av-periodo" class="fsel"
-              style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+            <select id="av-periodo" class="fsel">
               <option value="Todos">Todos</option>
               <option value="202620">202620</option>
               <option value="202630">202630</option>
               <option value="202710" selected>202710</option>
             </select>
-            <select id="av-resumen" class="fsel"
-              style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+            <select id="av-resumen" class="fsel">
               <option value="Resumen">Resumen total</option>
               <option value="Distancia">Distancia</option>
               <option value="Presencial">Presencial</option>
               <option value="Semipresencial">Semipresencial</option>
             </select>
-            <select id="av-canal" class="fsel"
-              style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+            <select id="av-canal" class="fsel">
               <option value="Todos">Todos los canales</option>
               <option value="ATL">ATL</option>
               <option value="B2B">B2B</option>
@@ -1845,12 +2049,11 @@
               <option value="Base de datos">Base de datos</option>
               <option value="HS">HS</option>
             </select>
-            <select id="av-tipo" class="fsel"
-              style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+            <select id="av-tipo" class="fsel">
               <option value="Leads">Leads</option>
               <option value="Matriculas">Matrículas</option>
-            </select> <select id="av-mql" class="fsel"
-              style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+            </select>
+            <select id="av-mql" class="fsel">
               <option value="TOTAL" selected>MQL: TOTAL</option>
               <option value="SÍ">MQL: SÍ</option>
               <option value="NO">MQL: NO</option>
@@ -1858,24 +2061,24 @@
           </div>
 
           <!-- KPIs for AVANCE -->
-          <div class="krow c4" style="margin-bottom:20px;">
-            <div class="kcard" style="border-top: 4px solid var(--border);">
-              <div class="klbl">META TOTAL</div>
+          <div class="krow c4">
+            <div class="kcard">
+              <div class="klbl">Meta total</div>
               <div class="kval" id="av-kpi-meta">—</div>
               <div class="ksub" id="av-ksub-meta">Objetivo del periodo</div>
             </div>
-            <div class="kcard" style="border-top: 4px solid #f97316;">
-              <div class="klbl">REAL ACUMULADO</div>
+            <div class="kcard kcard-accent">
+              <div class="klbl">Real acumulado</div>
               <div class="kval" id="av-kpi-real">—</div>
               <div class="ksub">Desde semana de inicio</div>
             </div>
-            <div class="kcard" style="border-top: 4px solid #10b981;">
-              <div class="klbl">% AVANCE</div>
+            <div class="kcard kcard-accent">
+              <div class="klbl">% Avance</div>
               <div class="kval" id="av-kpi-pct">—</div>
               <div class="ksub" id="av-ksub-pct">Real / Meta</div>
             </div>
-            <div class="kcard" style="border-top: 4px solid var(--text-dark);">
-              <div class="klbl" style="text-transform:uppercase">Semanas restantes</div>
+            <div class="kcard">
+              <div class="klbl">Semanas restantes</div>
               <div class="kval" id="av-kpi-sems">—</div>
               <div class="ksub" id="av-ksub-sems">Sem 18 - Semana actual</div>
             </div>
@@ -1883,54 +2086,47 @@
 
           <!-- AVANCE CHART -->
           <div class="cc">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+            <div class="cc-head">
               <div>
-                <div class="cc-ttl"
-                  style="border:none; padding:0; font-size:16px; text-transform:none; color:var(--text-dark);">Avance
-                  semanal de Leads</div>
+                <div class="cc-ttl">Avance semanal de Leads</div>
                 <div class="cc-sub" id="av-chart-sub">Acumulado semanal: Meta vs Real</div>
               </div>
-              <div style="text-align:right; font-size:12px; color:var(--muted);">
-                Avance Total<br /><strong id="av-avance-lbl"
-                  style="font-size:16px;color:var(--text-dark);font-family:-apple-system, sans-serif;">—</strong>
+              <div style="text-align:right;">
+                <div class="f-lbl">Avance Total</div>
+                <strong id="av-avance-lbl" class="mono" style="font-size:19.5px; color:var(--primary);">—</strong>
               </div>
             </div>
-            <div class="leg" style="margin-top:10px; margin-bottom: 20px;" id="av-leg">
+            <div class="leg" id="av-leg">
               <span class="leg-item"><span class="leg-sq"
-                  style="background:#f97316;height:4px;border-radius:2px;width:16px;"></span>REAL</span>
+                  style="background:#E4000B; height:4px; width:16px;"></span>REAL</span>
               <span class="leg-item" id="av-leg-meta"><span class="leg-sq"
-                  style="background:#0ea5e9;height:4px;border-radius:2px;width:16px;"></span>META</span>
+                  style="background:#111827; height:4px; width:16px;"></span>META</span>
             </div>
-            <div class="ch-fix" style="height:400px;margin-top:12px;">
+            <div class="ch-fix" style="height:400px;">
               <canvas id="ch-avance" role="img" aria-label="Gráfico de avance">Avance</canvas>
             </div>
           </div>
 
           <!-- DAILY PROGRESS TABLE -->
-          <div class="cc" style="margin-top: 20px;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
+          <div class="cc" style="margin-top:16px;">
+            <div class="cc-head">
               <div>
-                <div class="cc-ttl"
-                  style="border:none; padding:0; font-size:16px; text-transform:none; color:var(--text-dark);">Avance
-                  diario de Leads</div>
+                <div class="cc-ttl">Avance diario de Leads</div>
                 <div class="cc-sub" id="avd-sub">Rendimiento semanal por modalidad</div>
               </div>
-              <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                <span class="f-lbl">Unidad de negocio:</span>
-                <select id="avd-vista" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+              <div class="av-inline-filters">
+                <span class="f-lbl">Unidad</span>
+                <select id="avd-vista" class="fsel">
                   <option value="Instituto">Instituto</option>
                   <option value="Escuela">Escuela</option>
                 </select>
-                <select id="avd-periodo" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avd-periodo" class="fsel">
                   <option value="Todos">Todos</option>
                   <option value="202620">202620</option>
                   <option value="202630">202630</option>
                   <option value="202710" selected>202710</option>
                 </select>
-                <select id="avd-canal" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avd-canal" class="fsel">
                   <option value="Todos">Todos los canales</option>
                   <option value="ATL">ATL</option>
                   <option value="B2B">B2B</option>
@@ -1939,113 +2135,51 @@
                   <option value="Base de datos">Base de datos</option>
                   <option value="HS">HS</option>
                 </select>
-                <select id="avd-mql" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avd-mql" class="fsel">
                   <option value="TOTAL" selected>MQL: TOTAL</option>
                   <option value="SÍ">MQL: SÍ</option>
                   <option value="NO">MQL: NO</option>
                 </select>
-                <select id="avd-semana" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
-                  <!-- dynamic weeks -->
-                </select>
+                <select id="avd-semana" class="fsel"></select>
               </div>
             </div>
-            <div style="overflow-x:auto; margin-top:20px;">
-              <style>
-                .tb-avd {
-                  width: 100%;
-                  min-width: 900px;
-                  text-align: center;
-                  border-collapse: collapse;
-                  font-size: 13px;
-                }
-
-                .tb-avd th,
-                .tb-avd td {
-                  border: 1px solid var(--border);
-                  padding: 12px 16px;
-                }
-
-                .tb-avd th {
-                  background: var(--sidebar-bg);
-                  font-weight: 600;
-                }
-
-                .tb-avd td {
-                  color: var(--text-dark);
-                }
-
-                .tb-avd tfoot {
-                  background: #000;
-                  color: #fff;
-                  font-weight: bold;
-                }
-
-                html[data-theme='dark'] .tb-avd tfoot {
-                  background: #222;
-                }
-
-                .avd-meta-in {
-                  background: var(--bg);
-                  color: var(--text-dark);
-                  border: 1px solid var(--border);
-                  border-radius: 4px;
-                  width: 60px;
-                  padding: 4px;
-                  text-align: center;
-                }
-              </style>
+            <div style="overflow-x:auto;">
               <table class="tb-avd">
                 <thead>
                   <tr id="avd-head-row">
-                    <th style="min-width: 140px; text-align:left;">Modalidad</th>
-                    <th style="min-width: 100px;">Meta semanal</th>
-                    <!-- dates injected here -->
-                    <th style="min-width: 120px;">Sumatoria - Modalidad</th>
-                    <th style="min-width: 80px;">AVC %</th>
+                    <th style="min-width:140px; text-align:left;">Modalidad</th>
+                    <th style="min-width:100px;">Meta semanal</th>
+                    <th style="min-width:120px;">Sumatoria - Modalidad</th>
+                    <th style="min-width:80px;">AVC %</th>
                   </tr>
                 </thead>
-                <tbody id="avd-tbody">
-                  <!-- dynamic rows -->
-                </tbody>
-                <tfoot id="avd-tfoot">
-                  <!-- accumulated row -->
-                </tfoot>
+                <tbody id="avd-tbody"></tbody>
+                <tfoot id="avd-tfoot"></tfoot>
               </table>
 
-              <div class="ch-fix" style="height:300px; margin-top:30px;">
+              <div class="ch-fix" style="height:300px; margin-top:24px;">
                 <canvas id="ch-avd-bar" role="img" aria-label="Avance diario leads barras"></canvas>
               </div>
-
             </div>
           </div>
 
-          <!-- FUNNEL POR ORIGEN TABLE -->
-          <div class="cc" style="margin-top:20px;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
-              <div>
-                <div class="cc-ttl"
-                  style="border:none; padding:0; font-size:16px; text-transform:none; color:var(--text-dark);">Avance
-                  diario por Programa</div>
-                <div class="cc-sub">Rendimiento semanal por programa</div>
-              </div>
-              <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                <span class="f-lbl">Unidad de negocio:</span>
-                <select id="avp-vista" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+          <!-- AVANCE DIARIO POR PROGRAMA -->
+          <div class="cc" style="margin-top:16px;">
+            <div class="cc-head">
+              <div class="cc-ttl">Avance diario por Programa</div>
+              <div class="av-inline-filters">
+                <span class="f-lbl">Unidad</span>
+                <select id="avp-vista" class="fsel">
                   <option value="Instituto">Instituto</option>
                   <option value="Escuela">Escuela</option>
                 </select>
-                <select id="avp-periodo" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avp-periodo" class="fsel">
                   <option value="Todos">Todos</option>
                   <option value="202620">202620</option>
                   <option value="202630">202630</option>
                   <option value="202710" selected>202710</option>
                 </select>
-                <select id="avp-canal" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avp-canal" class="fsel">
                   <option value="Todos">Todos los canales</option>
                   <option value="ATL">ATL</option>
                   <option value="B2B">B2B</option>
@@ -2054,339 +2188,147 @@
                   <option value="Base de datos">Base de datos</option>
                   <option value="HS">HS</option>
                 </select>
-                <select id="avp-modalidad" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avp-modalidad" class="fsel">
                   <option value="Todas" selected>Todas las modalidades</option>
                   <option value="Distancia">Distancia</option>
                   <option value="Presencial">Presencial</option>
                   <option value="Semipresencial">Semipresencial</option>
                 </select>
-                <select id="avp-mql" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avp-mql" class="fsel">
                   <option value="TOTAL" selected>MQL: TOTAL</option>
                   <option value="SÍ">MQL: SÍ</option>
                   <option value="NO">MQL: NO</option>
                 </select>
-                <select id="avp-semana" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
-                  <!-- dynamic weeks -->
-                </select>
+                <select id="avp-semana" class="fsel"></select>
               </div>
             </div>
-            <div style="overflow-x:auto; margin-top:20px;">
+            <div style="overflow-x:auto;">
               <table class="tb-avd">
                 <thead>
-                  <tr id="avp-head-row">
-                    <!-- JS renders -->
-                  </tr>
+                  <tr id="avp-head-row"></tr>
                 </thead>
                 <tbody id="avp-tbody"></tbody>
                 <tfoot id="avp-tfoot"></tfoot>
               </table>
             </div>
-
-            <!-- Charts para Avance por Programa -->
-            <div style="margin-top:24px; padding-top:24px; border-top:1px solid var(--border);">
+            <div style="margin-top:20px; padding-top:20px; border-top:1px solid var(--border);">
               <div style="height:400px; position:relative;">
                 <canvas id="ch-avp-bar" aria-label="Barras horizontales por programa"></canvas>
               </div>
             </div>
-
           </div>
-          <div class="cc" style="margin-top:20px;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
-              <div>
-                <div class="cc-ttl"
-                  style="border:none; padding:0; font-size:16px; text-transform:none; color:var(--text-dark);">Avance
-                  Diario Digital - Orígenes</div>
-                <div class="cc-sub">Rendimiento semanal por orígenes digitales</div>
-              </div>
-              <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                <span class="f-lbl">Unidad de negocio:</span>
-                <select id="avo-vista" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+
+          <!-- AVANCE DIARIO DIGITAL - ORÍGENES -->
+          <div class="cc" style="margin-top:16px;">
+            <div class="cc-head">
+              <div class="cc-ttl">Avance Diario Digital — Orígenes</div>
+              <div class="av-inline-filters">
+                <span class="f-lbl">Unidad</span>
+                <select id="avo-vista" class="fsel">
                   <option value="Instituto">Instituto</option>
                   <option value="Escuela">Escuela</option>
                 </select>
-                <select id="avo-periodo" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avo-periodo" class="fsel">
                   <option value="Todos">Todos</option>
                   <option value="202620">202620</option>
                   <option value="202630">202630</option>
                   <option value="202710" selected>202710</option>
                 </select>
-                <select id="avo-modalidad" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avo-modalidad" class="fsel">
                   <option value="Todas" selected>Todas las modalidades</option>
                   <option value="Distancia">Distancia</option>
                   <option value="Presencial">Presencial</option>
                   <option value="Semipresencial">Semipresencial</option>
                 </select>
-                <select id="avo-mql" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avo-mql" class="fsel">
                   <option value="TOTAL" selected>MQL: TOTAL</option>
                   <option value="SÍ">MQL: SÍ</option>
                   <option value="NO">MQL: NO</option>
                 </select>
-                <select id="avo-semana" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
-                  <!-- dynamic weeks -->
-                </select>
+                <select id="avo-semana" class="fsel"></select>
               </div>
             </div>
-            <div style="overflow-x:auto; margin-top:20px;">
+            <div style="overflow-x:auto;">
               <table class="tb-avd">
                 <thead>
-                  <tr id="avo-head-row">
-                    <!-- JS renders -->
-                  </tr>
+                  <tr id="avo-head-row"></tr>
                 </thead>
                 <tbody id="avo-tbody"></tbody>
                 <tfoot id="avo-tfoot"></tfoot>
               </table>
             </div>
           </div>
-          <div class="cc" style="margin-top: 20px;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
-              <div>
-                <div class="cc-ttl"
-                  style="border:none; padding:0; font-size:16px; text-transform:none; color:var(--text-dark);">Funnel de
-                  conversión por orígenes de pago</div>
-                <div class="cc-sub">Rendimiento canales de pauta </div>
-              </div>
-              <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                <span class="f-lbl">Unidad de negocio:</span>
-                <select id="avf-vista" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+
+          <!-- FUNNEL DE CONVERSIÓN POR ORÍGENES DE PAGO -->
+          <div class="cc" style="margin-top:16px;">
+            <div class="cc-head">
+              <div class="cc-ttl">Funnel de conversión por orígenes de pago</div>
+              <div class="av-inline-filters">
+                <span class="f-lbl">Unidad</span>
+                <select id="avf-vista" class="fsel">
                   <option value="Instituto">Instituto</option>
                   <option value="Escuela">Escuela</option>
                 </select>
-                <select id="avf-periodo" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avf-periodo" class="fsel">
                   <option value="Todos">Todos</option>
                   <option value="202620">202620</option>
                   <option value="202630">202630</option>
                   <option value="202710" selected>202710</option>
                 </select>
-                <select id="avf-modalidad" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avf-modalidad" class="fsel">
                   <option value="Todos">Todas las modalidades</option>
                   <option value="Distancia">Distancia</option>
                   <option value="Presencial">Presencial</option>
                   <option value="Semipresencial">Semipresencial</option>
                 </select>
-                <select id="avf-semana" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;"></select>
+                <select id="avf-semana" class="fsel"></select>
               </div>
             </div>
-            <div style="overflow-x:auto; margin-top:20px;">
-              <style>
-                .tb-avf {
-                  width: 100%;
-                  min-width: 800px;
-                  text-align: center;
-                  border-collapse: collapse;
-                  font-size: 13px;
-                }
-
-                .tb-avf th,
-                .tb-avf td {
-                  border: 1px solid var(--border);
-                  padding: 12px 16px;
-                }
-
-                .tb-avf th {
-                  background: var(--sidebar-bg);
-                  font-weight: 600;
-                  color: var(--text-dark);
-                }
-
-                .tb-avf td {
-                  color: var(--text-dark);
-                }
-
-                .tb-avf td.disabled {
-                  background: #555;
-                  color: transparent !important;
-                  border-color: var(--border);
-                }
-
-                html[data-theme='light'] .tb-avf td.disabled {
-                  background: #6b7280;
-                }
-
-                .tb-avf th:last-child,
-                .tb-avf td:last-child {
-                  background: #000;
-                  color: #fff !important;
-                  font-weight: bold;
-                }
-
-                html[data-theme='dark'] .tb-avf th:last-child,
-                html[data-theme='dark'] .tb-avf td:last-child {
-                  background: #222;
-                }
-              </style>
+            <div style="overflow-x:auto;">
               <table class="tb-avf">
                 <thead>
                   <tr id="avf-head-row">
                     <th style="text-align:left;">Origen</th>
                     <th>Conversaciones</th>
-                    <th>Conversión conversaciones</th>
+                    <th>Conversión conv.</th>
                     <th>Leads</th>
                     <th>Leads MQL</th>
                     <th>%MQL</th>
                     <th>Matrículas</th>
-                    <th style="background: var(--primary); color: #fff;">%Conversión matrícula</th>
+                    <th style="background: var(--primary); color: #fff;">%Conv. matrícula</th>
                   </tr>
                 </thead>
-                <tbody id="avf-tbody">
-                  <tr>
-                    <td style="text-align:left; font-weight:600;">10: Redes Sociales</td>
-                    <td>0</td>
-                    <td>0%</td>
-                    <td>0</td>
-                    <td>0</td>
-                    <td>0,00%</td>
-                    <td>0</td>
-                    <td>0%</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left; font-weight:600;">32: WhatsApp Empresarial</td>
-                    <td>0</td>
-                    <td>0%</td>
-                    <td>0</td>
-                    <td>0</td>
-                    <td>0,00%</td>
-                    <td>0</td>
-                    <td>0%</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left; font-weight:600;">6: Chat</td>
-                    <td>0</td>
-                    <td>0%</td>
-                    <td>0</td>
-                    <td>0</td>
-                    <td>0,00%</td>
-                    <td>0</td>
-                    <td>0%</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left; font-weight:600;">18: Facebook Chat</td>
-                    <td>0</td>
-                    <td>0%</td>
-                    <td>0</td>
-                    <td>0</td>
-                    <td>0,00%</td>
-                    <td>0</td>
-                    <td>0%</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left; font-weight:600;">Facebook Leads</td>
-                    <td class="disabled">N/A</td>
-                    <td class="disabled">N/A</td>
-                    <td>0</td>
-                    <td>0</td>
-                    <td>0,00%</td>
-                    <td>0</td>
-                    <td>0%</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left; font-weight:600;">Facebook Link Ads (Landing Page)</td>
-                    <td class="disabled">N/A</td>
-                    <td class="disabled">N/A</td>
-                    <td>0</td>
-                    <td>0</td>
-                    <td>0,00%</td>
-                    <td>0</td>
-                    <td>0%</td>
-                  </tr>
-                  <tr>
-                    <td style="text-align:left; font-weight:600;">Google Search (Landing Page)</td>
-                    <td class="disabled">N/A</td>
-                    <td class="disabled">N/A</td>
-                    <td>0</td>
-                    <td>0</td>
-                    <td>0,00%</td>
-                    <td>0</td>
-                    <td>0%</td>
-                  </tr>
-                </tbody>
+                <tbody id="avf-tbody"></tbody>
               </table>
             </div>
           </div>
 
-          <!-- Nuevo Funnel Mensual -->
-          <div class="cc" style="margin-top: 20px;">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
-              <div>
-                <div class="cc-ttl"
-                  style="border:none; padding:0; font-size:16px; text-transform:none; color:var(--text-dark);">Funnel de
-                  conversión por orígenes de pago (Mensual)</div>
-                <div class="cc-sub">Rendimiento canales de pauta por mes</div>
-              </div>
-              <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                <span class="f-lbl">Unidad de negocio:</span>
-                <select id="avfm-vista" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+          <!-- FUNNEL MENSUAL -->
+          <div class="cc" style="margin-top:16px;">
+            <div class="cc-head">
+              <div class="cc-ttl">Funnel de conversión por orígenes de pago (Mensual)</div>
+              <div class="av-inline-filters">
+                <span class="f-lbl">Unidad</span>
+                <select id="avfm-vista" class="fsel">
                   <option value="Instituto">Instituto</option>
                   <option value="Escuela">Escuela</option>
                 </select>
-                <select id="avfm-periodo" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avfm-periodo" class="fsel">
                   <option value="Todos">Todos</option>
                   <option value="202620">202620</option>
                   <option value="202630">202630</option>
                   <option value="202710" selected>202710</option>
                 </select>
-                <select id="avfm-modalidad" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avfm-modalidad" class="fsel">
                   <option value="Todos">Todas las modalidades</option>
                   <option value="Distancia">Distancia</option>
                   <option value="Presencial">Presencial</option>
                   <option value="Semipresencial">Semipresencial</option>
                 </select>
-                <select id="avfm-mes" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;"></select>
+                <select id="avfm-mes" class="fsel"></select>
               </div>
             </div>
-            <div style="overflow-x:auto; margin-top:20px;">
-              <style>
-                .tb-avfm {
-                  width: 100%;
-                  min-width: 800px;
-                  text-align: center;
-                  border-collapse: collapse;
-                  font-size: 13px;
-                }
-
-                .tb-avfm th,
-                .tb-avfm td {
-                  border: 1px solid var(--border);
-                  padding: 12px 16px;
-                }
-
-                .tb-avfm th {
-                  background: var(--sidebar-bg);
-                  font-weight: 600;
-                  color: var(--text-dark);
-                }
-
-                .tb-avfm td {
-                  color: var(--text-dark);
-                }
-
-                /* Leads column is the 2nd column */
-                .tb-avfm td:nth-child(2) {
-                  background: #000 !important;
-                  color: #fff !important;
-                  font-weight: bold;
-                }
-
-                html[data-theme='dark'] .tb-avfm td:nth-child(2) {
-                  background: #222 !important;
-                }
-              </style>
+            <div style="overflow-x:auto;">
               <table class="tb-avfm">
                 <thead>
                   <tr id="avfm-head-row">
@@ -2396,209 +2338,167 @@
                     <th>%MQL</th>
                   </tr>
                 </thead>
-                <tbody id="avfm-tbody">
-                </tbody>
+                <tbody id="avfm-tbody"></tbody>
               </table>
             </div>
           </div>
-          <!-- Fin Nuevo Funnel Mensual -->
 
           <!-- REPORTE PORTAL WEB -->
-          <div class="cc" id="cuadro-portal-web" style="margin-top: 24px;">
-            <!-- Header and Filters -->
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px;">
-              <div>
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <span class="cc-ttl"
-                    style="border:none; padding:0; font-size:18px; text-transform:none; color:var(--text-dark); font-weight:700;">Reporte
-                    Portal Web</span>
-                  <span class="vbadge vb-orange"
-                    style="font-weight:700; background:#f97316; color:#fff; border-radius:4px; padding:2px 8px; font-size:11px;">CANAL
-                    WEB</span>
-                </div>
-                <div class="cc-sub" id="avw-sub">Rendimiento, conversión a matrícula y comparativas estratégicas del
-                  canal Portal Web</div>
+          <div class="cc" id="cuadro-portal-web" style="margin-top:16px;">
+            <div class="cc-head">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span class="cc-ttl" style="margin-bottom:0;">Reporte Portal Web</span>
+                <span class="vbadge vb-accent">CANAL WEB</span>
               </div>
-              <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-                <span class="f-lbl">Unidad:</span>
-                <select id="avw-vista" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+              <div class="av-inline-filters">
+                <span class="f-lbl">Unidad</span>
+                <select id="avw-vista" class="fsel">
                   <option value="Todos">Todas las unidades</option>
                   <option value="Instituto" selected>Instituto</option>
                   <option value="Escuela">Escuela</option>
                 </select>
-                <select id="avw-periodo" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avw-periodo" class="fsel">
                   <option value="Todos">Todos</option>
                   <option value="202620">202620</option>
                   <option value="202630">202630</option>
                   <option value="202710" selected>202710</option>
                 </select>
-                <select id="avw-modalidad" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avw-modalidad" class="fsel">
                   <option value="Todas" selected>Todas las modalidades</option>
                   <option value="Distancia">Distancia</option>
                   <option value="Presencial">Presencial</option>
                   <option value="Semipresencial">Semipresencial</option>
                 </select>
-                <select id="avw-mql" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avw-mql" class="fsel">
                   <option value="TOTAL" selected>MQL: TOTAL</option>
                   <option value="SÍ">MQL: SÍ</option>
                   <option value="NO">MQL: NO</option>
                 </select>
-                <select id="avw-mes" class="fsel"
-                  style="border: 1px solid var(--border); border-radius: 4px; padding: 4px 8px; height: 32px;">
+                <select id="avw-mes" class="fsel">
                   <option value="Acumulado">Todos los meses (Acumulado)</option>
                 </select>
               </div>
             </div>
 
-            <!-- Quick KPIs Cards (Unificados - Predomina el número) -->
-            <div class="krow c5"
-              style="margin-top:20px; margin-bottom:20px; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
-              <div class="kcard" style="border-top: 4px solid #f97316;">
-                <div class="klbl">LEADS PORTAL WEB</div>
+            <!-- KPIs Portal Web -->
+            <div class="krow c5" style="grid-template-columns:repeat(auto-fit, minmax(180px, 1fr));">
+              <div class="kcard kcard-accent">
+                <div class="klbl">Leads Portal Web</div>
                 <div class="kval" id="avw-kpi-leads">—</div>
                 <div class="ksub" id="avw-ksub-leads">0% del total general</div>
               </div>
-              <div class="kcard" style="border-top: 4px solid #64748b;">
-                <div class="klbl">CALIDAD MQL</div>
+              <div class="kcard">
+                <div class="klbl">Calidad MQL</div>
                 <div class="kval" id="avw-kpi-mql">—</div>
                 <div class="ksub" id="avw-ksub-mql">0% calificados MQL</div>
               </div>
-              <div class="kcard" style="border-top: 4px solid #475569;">
-                <div class="klbl">MATRÍCULAS WEB</div>
+              <div class="kcard kcard-accent">
+                <div class="klbl">Matrículas Web</div>
                 <div class="kval" id="avw-kpi-mat">—</div>
                 <div class="ksub" id="avw-ksub-mat">0% conversión efectiva</div>
               </div>
-              <div class="kcard" style="border-top: 4px solid #94a3b8;">
-                <div class="klbl">CARRERA LÍDER WEB</div>
+              <div class="kcard">
+                <div class="klbl">Carrera Líder Web</div>
                 <div class="kval" id="avw-kpi-prog"
-                  style="font-size:16px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                  —</div>
-                <div class="ksub" id="avw-ksub-prog">Mayor captación web</div>
+                  style="font-size:19.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</div>
+                <div class="ksub" id="avw-ksub-prog">—</div>
               </div>
-              <div class="kcard" style="border-top: 4px solid #334155;">
-                <div class="klbl">MODALIDAD PREDOMINANTE</div>
+              <div class="kcard">
+                <div class="klbl">Modalidad Predominante</div>
                 <div class="kval" id="avw-kpi-mod"
-                  style="font-size:16px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                  —</div>
-                <div class="ksub" id="avw-ksub-mod">Preferencia canal web</div>
+                  style="font-size:19.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</div>
+                <div class="ksub" id="avw-ksub-mod">—</div>
               </div>
             </div>
 
-            <!-- Fila 1 de Gráficos: Evolución Mensual + Funnel de Conversión -->
-            <div class="cgrid c2"
-              style="margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); gap:16px;">
-              <div class="cc" style="padding:16px; border:1px solid var(--border); border-radius:8px;">
-                <div class="cc-ttl" style="border:none; padding:0; font-size:15px; color:var(--text-dark);">Evolución
-                  Mensual del Canal Web</div>
-                <div class="cc-sub">Leads, MQL y Matrículas captados por la web mes a mes</div>
-                <div class="leg" id="leg-avw-monthly" style="margin-top:8px; margin-bottom:8px;">
-                  <span class="leg-item"><span class="leg-sq" style="background:#64748b;"></span>Leads Web</span>
-                  <span class="leg-item"><span class="leg-sq" style="background:#94a3b8;"></span>Leads MQL</span>
-                  <span class="leg-item"><span class="leg-sq" style="background:#f97316;"></span>Matrículas</span>
+            <!-- Fila 1 de Gráficos -->
+            <div class="cgrid c2" style="grid-template-columns:repeat(auto-fit, minmax(420px, 1fr));">
+              <div class="cc">
+                <div class="cc-ttl">Evolución Mensual del Canal Web</div>
+                <div class="leg" id="leg-avw-monthly">
+                  <span class="leg-item"><span class="leg-sq" style="background:#374151;"></span>Leads Web</span>
+                  <span class="leg-item"><span class="leg-sq" style="background:#9CA3AF;"></span>Leads MQL</span>
+                  <span class="leg-item"><span class="leg-sq" style="background:#E4000B;"></span>Matrículas</span>
                 </div>
-                <div class="ch-fix" style="height:260px; margin-top:10px;">
+                <div class="ch-fix" style="height:260px;">
                   <canvas id="ch-avw-monthly" role="img" aria-label="Evolución mensual portal web"></canvas>
                 </div>
               </div>
 
-              <div class="cc" style="padding:16px; border:1px solid var(--border); border-radius:8px;">
-                <div class="cc-ttl" style="border:none; padding:0; font-size:15px; color:var(--text-dark);">Embudo de
-                  Conversión Web (Funnel)</div>
-                <div class="cc-sub">Tasa de conversión paso a paso desde el portal web</div>
-                <div class="ch-fix" style="height:285px; margin-top:10px;">
+              <div class="cc">
+                <div class="cc-ttl">Embudo de Conversión Web (Funnel)</div>
+                <div class="ch-fix" style="height:285px;">
                   <canvas id="ch-avw-funnel" role="img" aria-label="Embudo de conversión canal web"></canvas>
                 </div>
               </div>
             </div>
 
-            <!-- Fila 2 de Gráficos: Comparativa por Periodos y Unidad + Top 5 Carreras -->
-            <div class="cgrid c2"
-              style="margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit, minmax(420px, 1fr)); gap:16px;">
-              <div class="cc" style="padding:16px; border:1px solid var(--border); border-radius:8px;">
-                <div class="cc-ttl" style="border:none; padding:0; font-size:15px; color:var(--text-dark);">Leads Web
-                  por Periodo y Unidad de Negocio</div>
-                <div class="cc-sub">Comparativo total de captación web entre Instituto y Escuela Continental</div>
-                <div class="leg" id="leg-avw-periods" style="margin-top:8px; margin-bottom:8px;">
-                  <span class="leg-item"><span class="leg-sq" style="background:#475569;"></span>Instituto</span>
-                  <span class="leg-item"><span class="leg-sq" style="background:#94a3b8;"></span>Escuela
+            <!-- Fila 2 de Gráficos -->
+            <div class="cgrid c2" style="grid-template-columns:repeat(auto-fit, minmax(420px, 1fr));">
+              <div class="cc">
+                <div class="cc-ttl">Leads Web por Periodo y Unidad</div>
+                <div class="leg" id="leg-avw-periods">
+                  <span class="leg-item"><span class="leg-sq" style="background:#111827;"></span>Instituto</span>
+                  <span class="leg-item"><span class="leg-sq" style="background:#9CA3AF;"></span>Escuela
                     Continental</span>
                 </div>
-                <div class="ch-fix" style="height:260px; margin-top:10px;">
+                <div class="ch-fix" style="height:260px;">
                   <canvas id="ch-avw-periods" role="img" aria-label="Leads por periodo y unidad de negocio"></canvas>
                 </div>
               </div>
 
-              <div class="cc" style="padding:16px; border:1px solid var(--border); border-radius:8px;">
-                <div class="cc-ttl" style="border:none; padding:0; font-size:15px; color:var(--text-dark);">Top 5
-                  Carreras con Mayor Tracción Web</div>
-                <div class="cc-sub">Programas más exitosos en captación y conversión web</div>
-                <div class="leg" id="leg-avw-carreras" style="margin-top:8px; margin-bottom:8px;">
-                  <span class="leg-item"><span class="leg-sq" style="background:#64748b;"></span>Leads Web</span>
-                  <span class="leg-item"><span class="leg-sq" style="background:#f97316;"></span>Matrículas</span>
+              <div class="cc">
+                <div class="cc-ttl">Top 5 Carreras con Mayor Tracción Web</div>
+                <div class="leg" id="leg-avw-carreras">
+                  <span class="leg-item"><span class="leg-sq" style="background:#374151;"></span>Leads Web</span>
+                  <span class="leg-item"><span class="leg-sq" style="background:#E4000B;"></span>Matrículas</span>
                 </div>
-                <div class="ch-fix" style="height:260px; margin-top:10px;">
+                <div class="ch-fix" style="height:260px;">
                   <canvas id="ch-avw-carreras" role="img" aria-label="Top 5 carreras web"></canvas>
                 </div>
               </div>
             </div>
 
-            <!-- Resumen Ejecutivo: Tabla Compacta Top 5 Programas -->
+            <!-- Top 5 Programas Web -->
             <div style="margin-top:20px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <div style="font-weight:700; font-size:14px; color:var(--text-dark);">Ranking Ejecutivo — Top 5
-                  Programas Web</div>
-                <div style="font-size:12px; color:var(--muted);">Programas con mayor demanda en el portal</div>
-              </div>
+              <div class="sub-table-title">Ranking Ejecutivo — Top 5 Programas Web</div>
               <div style="overflow-x:auto;">
                 <table class="tb-avd" id="tb-avw-detail">
                   <thead>
                     <tr>
-                      <th style="width:50px;">#</th>
+                      <th style="width:48px;">#</th>
                       <th style="text-align:left; min-width:180px;">Programa / Carrera</th>
                       <th style="min-width:100px;">Unidad</th>
-                      <th style="min-width:90px; background:#475569; color:#fff;">Leads Web</th>
+                      <th style="min-width:90px; background:#111827; color:#FFFFFF;">Leads Web</th>
                       <th style="min-width:80px;">MQL</th>
                       <th style="min-width:70px;">% MQL</th>
-                      <th style="min-width:90px; background:#334155; color:#fff; border-bottom: 2px solid #f97316;">
-                        Matrículas</th>
+                      <th style="min-width:90px; background:#E4000B; color:#FFFFFF;">Matrículas</th>
                       <th style="min-width:80px;">% Conv.</th>
                     </tr>
                   </thead>
-                  <tbody id="avw-tbody">
-                    <!-- Dynamic Top 5 rows -->
-                  </tbody>
+                  <tbody id="avw-tbody"></tbody>
                 </table>
               </div>
             </div>
 
             <!-- Oportunidades de Crecimiento: 3 Programas Web -->
             <div style="margin-top:20px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                <div style="font-weight:700; font-size:14px; color:var(--text-dark);">Oportunidades de Crecimiento — 3
-                  Programas Web</div>
-              </div>
+              <div class="sub-table-title">Oportunidades de Crecimiento — 3 Programas Web</div>
               <div style="overflow-x:auto;">
                 <table class="tb-avd" id="tb-avw-bottom">
                   <thead>
                     <tr>
-                      <th style="width:50px;">#</th>
+                      <th style="width:48px;">#</th>
                       <th style="text-align:left; min-width:180px;">Programa / Carrera</th>
                       <th style="min-width:100px;">Unidad</th>
-                      <th style="min-width:90px; background:#475569; color:#fff;">Leads Web</th>
+                      <th style="min-width:90px; background:#111827; color:#FFFFFF;">Leads Web</th>
                       <th style="min-width:80px;">MQL</th>
                       <th style="min-width:70px;">% MQL</th>
-                      <th style="min-width:90px; background:#334155; color:#fff; border-bottom: 2px solid #94a3b8;">
-                        Matrículas</th>
+                      <th style="min-width:90px; background:#E4000B; color:#FFFFFF;">Matrículas</th>
                       <th style="min-width:80px;">% Conv.</th>
                     </tr>
                   </thead>
-                  <tbody id="avw-bottom-tbody">
-                    <!-- Dynamic Bottom 3 rows -->
-                  </tbody>
+                  <tbody id="avw-bottom-tbody"></tbody>
                 </table>
               </div>
             </div>
@@ -2628,17 +2528,43 @@
       GENERO: 'Género (Contacto padre) (Contacto)', EDAD: 'Edad (Contacto cliente) (Contacto)',
       CANAL: 'Canal (Origen) (Origen)', ORIGEN: 'Origen', BASE: 'Base asignada',
       USUARIO_PRE: 'Usuario de Preinscripción', RAZON: 'Razón para el estado',
-      USUARIO_BIDIR: 'Usuario Bidireccional', FECHA: 'Fecha de creación',
+      USUARIO_BIDIR: 'Usuario Bidireccional',
+      FECHA: 'fechaCreacion',
+      FECHA_MOD: 'fechaModificacion',
       DEPTO: 'Departamento (Contacto padre) (Contacto)', RES_ACTIVIDAD: 'Resultado última actividad', REMARKETING: 'Remarketing',
     };
 
-    const PALETTE = ['#2389e6', '#00d3b6', '#ec5168', '#f28c2e', '#f5b915', '#9665c6', '#00bcd4', '#8bc34a'];
-    const CANAL_CLR = { 'Digital': '#2389e6', 'BTL': '#8bc34a', 'ATL': '#00d3b6', 'Base de datos': '#ec5168', 'HS': '#9665c6', 'B2B': '#f5b915' };
-    const MOD_CLR = { 'DISTANCIA': '#f28c2e', 'PRESENCIAL': '#0ea5e9', 'SEMIPRESENCIAL': '#8bc34a' };
-    const GEN_CLR = { 'Masculino': '#0ea5e9', 'Femenino': '#ec5168' };
-    const RAZON_CLR = { 'En proceso': '#2389e6', 'Perdida': '#ec5168', 'Lograda': '#8bc34a', 'Cierre periodo': '#f28c2e' };
+    // Mapa de alias para columnas con nombre variable (ES / EN Dynamics 365)
+    const HEADER_ALIASES = {
+      fechaCreacion: [
+        'Fecha de creación',
+        'Created On'
+      ],
+      fechaModificacion: [
+        '(No modificar) Fecha de modificación',
+        '(No modificar) Modified On'
+      ]
+    };
+
+    const REQUIRED_COLUMNS = [
+      { key: C.FECHA, label: 'Fecha de creación', accepted: HEADER_ALIASES.fechaCreacion },
+      { key: C.FECHA_MOD, label: 'Fecha de modificación', accepted: HEADER_ALIASES.fechaModificacion },
+      { key: C.PERIODO, label: 'Periodo', accepted: ['Periodo'], matchPrefix: 'periodo' },
+      { key: C.MODALIDAD, label: 'Modalidad', accepted: ['Modalidad'] },
+      { key: C.PROGRAMA, label: 'Programa', accepted: ['Programa'] },
+      { key: C.ESTADO, label: 'Estado funnel', accepted: ['Estado funnel'] },
+      { key: C.STATUS, label: 'Status Oportunidad', accepted: ['Status Oportunidad'] },
+      { key: C.CANAL, label: 'Canal (Origen) (Origen)', accepted: ['Canal (Origen) (Origen)'] },
+      { key: C.ORIGEN, label: 'Origen', accepted: ['Origen'] }
+    ];
+
+    const PALETTE = ['#111827', '#E4000B', '#4B5563', '#9CA3AF', '#374151', '#DC2626', '#6B7280', '#D1D5DB'];
+    const CANAL_CLR = { 'Digital': '#E4000B', 'BTL': '#111827', 'ATL': '#374151', 'Base de datos': '#6B7280', 'HS': '#9CA3AF', 'B2B': '#D1D5DB' };
+    const MOD_CLR = { 'DISTANCIA': '#E4000B', 'PRESENCIAL': '#111827', 'SEMIPRESENCIAL': '#6B7280' };
+    const GEN_CLR = { 'Masculino': '#111827', 'Femenino': '#E4000B' };
+    const RAZON_CLR = { 'En proceso': '#111827', 'Perdida': '#E4000B', 'Lograda': '#374151', 'Cierre periodo': '#9CA3AF' };
     const FUNNEL_STAGES = ['ENGAGEMENT', 'PREINSCRITO', 'POSTULANTE', 'INGRESANTE', 'MATRICULADO'];
-    const FUNNEL_CLR = { ENGAGEMENT: '#ec5168', PREINSCRITO: '#f28c2e', POSTULANTE: '#f5b915', INGRESANTE: '#8bc34a', MATRICULADO: '#00d3b6' };
+    const FUNNEL_CLR = { ENGAGEMENT: '#111827', PREINSCRITO: '#374151', POSTULANTE: '#6B7280', INGRESANTE: '#9CA3AF', MATRICULADO: '#E4000B' };
     const FUNNEL_LBL = { ENGAGEMENT: 'Engagement', PREINSCRITO: 'Preinscrito', POSTULANTE: 'Postulante', INGRESANTE: 'Ingresante', MATRICULADO: 'Matriculado' };
     const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
     const MONTHS_CAP = MONTHS.map(m => m[0].toUpperCase() + m.slice(1));
@@ -2800,45 +2726,53 @@
     }
 
     // ===== CHART HELPERS =====
-    const BASE_TT = { backgroundColor: 'rgba(0,0,0,0.85)', titleColor: '#fff', bodyColor: '#eee', titleFont: { family: "-apple-system, sans-serif", size: 12 }, bodyFont: { family: "-apple-system, sans-serif", size: 11 }, padding: 10, cornerRadius: 4 };
+    const BASE_TT = {
+      backgroundColor: '#111827',
+      titleColor: '#FFFFFF',
+      bodyColor: '#E5E7EB',
+      titleFont: { family: "'Inter', sans-serif", size: 12.5, weight: '600' },
+      bodyFont: { family: "'JetBrains Mono', monospace", size: 12.5 },
+      padding: 10,
+      cornerRadius: 0
+    };
     function mk(id, cfg) { const c = document.getElementById(id); if (!c) return; if (charts[id]) charts[id].destroy(); charts[id] = new Chart(c, cfg); }
 
     function mkHBar(id, labels, data, colors, wrapId) {
-      const barH = 34; const h = Math.max(labels.length * barH + 50, 80);
+      const barH = 36; const h = Math.max(labels.length * barH + 54, 84);
       if (wrapId) { const w = document.getElementById(wrapId); if (w) w.style.height = h + 'px'; }
       mk(id, {
-        type: 'bar', data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 2, borderSkipped: false }] },
+        type: 'bar', data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 0, borderSkipped: false }] },
         options: {
-          indexAxis: 'y', responsive: true, maintainAspectRatio: false, layout: { padding: { right: 55 } },
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false, layout: { padding: { right: 60 } },
           plugins: {
             tooltip: BASE_TT, legend: { display: false },
             datalabels: {
               display: true, anchor: 'end', align: 'end', formatter: v => v.toLocaleString(),
-              font: { family: "-apple-system, sans-serif", size: 11, weight: 'normal' }
+              font: { family: "'JetBrains Mono', monospace", size: 11.5, weight: '600' }
             }
           },
           scales: {
-            x: { grid: {}, ticks: { font: { family: "-apple-system, sans-serif", size: 11 } } },
-            y: { grid: { display: false }, ticks: { font: { family: "-apple-system, sans-serif", size: 11 } } }
+            x: { grid: {}, ticks: { font: { family: "'JetBrains Mono', monospace", size: 11.5 } } },
+            y: { grid: { display: false }, ticks: { font: { family: "'Inter', sans-serif", size: 11.5 } } }
           }
         }
       });
     }
     function mkBar(id, labels, data, colors) {
       mk(id, {
-        type: 'bar', data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 2, borderSkipped: false }] },
+        type: 'bar', data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 0, borderSkipped: false }] },
         options: {
-          responsive: true, maintainAspectRatio: false, layout: { padding: { top: 22 } },
+          responsive: true, maintainAspectRatio: false, layout: { padding: { top: 24 } },
           plugins: {
             tooltip: BASE_TT, legend: { display: false },
             datalabels: {
               display: true, anchor: 'end', align: 'top', formatter: v => v > 0 ? v.toLocaleString() : '',
-              font: { family: "-apple-system, sans-serif", size: 11, weight: 'normal' }
+              font: { family: "'JetBrains Mono', monospace", size: 11.5, weight: '600' }
             }
           },
           scales: {
-            x: { grid: { display: false }, ticks: { font: { family: "-apple-system, sans-serif", size: 11 }, autoSkip: false, maxRotation: 30 } },
-            y: { grid: {}, ticks: { font: { family: "-apple-system, sans-serif", size: 11 } } }
+            x: { grid: { display: false }, ticks: { font: { family: "'Inter', sans-serif", size: 11.5 }, autoSkip: false, maxRotation: 30 } },
+            y: { grid: {}, ticks: { font: { family: "'JetBrains Mono', monospace", size: 11.5 } } }
           }
         }
       });
@@ -2962,15 +2896,15 @@
       const cd = countBy(filtered, C.CANAL); const ce = topN(cd, 6);
       mkDonut('ch-r-canal', ce.map(e => e[0]), ce.map(e => e[1]), ce.map((e, i) => CANAL_CLR[e[0]] || PALETTE[i]), 'leg-r-canal');
       const pe = topN(countBy(filtered, C.PROGRAMA), 8);
-      mkHBar('ch-r-prog', pe.map(e => trim(e[0], 30)), pe.map(e => e[1]), Array(pe.length).fill('#0ea5e9'), 'wrap-r-prog');
+      mkHBar('ch-r-prog', pe.map(e => trim(e[0], 30)), pe.map(e => e[1]), pe.map((_, i) => i === 0 ? '#E4000B' : '#111827'), 'wrap-r-prog');
       const me = Object.entries(countBy(filtered, C.MODALIDAD));
       const mS = { 'distancia': 1, 'presencial': 2, 'semipresencial': 3 };
       me.sort((a, b) => (mS[a[0].toLowerCase()] || 9) - (mS[b[0].toLowerCase()] || 9));
-      mkDonut('ch-r-mod', me.map(e => e[0]), me.map(e => e[1]), me.map(e => MOD_CLR[e[0]] || '#999'), 'leg-r-mod');
+      mkDonut('ch-r-mod', me.map(e => e[0]), me.map(e => e[1]), me.map(e => MOD_CLR[e[0]] || '#6B7280'), 'leg-r-mod');
       const graw = countBy(filtered.filter(r => r[C.GENERO]), C.GENERO);
       const gd = {}; Object.entries(graw).forEach(([k, v]) => { const kk = k === 'Femenimo' ? 'Femenino' : k; gd[kk] = (gd[kk] || 0) + v; });
       const ge = Object.entries(gd);
-      mkDonut('ch-r-gen', ge.map(e => e[0]), ge.map(e => e[1]), ge.map(e => GEN_CLR[e[0]] || '#999'), 'leg-r-gen');
+      mkDonut('ch-r-gen', ge.map(e => e[0]), ge.map(e => e[1]), ge.map(e => GEN_CLR[e[0]] || '#6B7280'), 'leg-r-gen');
     }
     function renderCaptacion() {
       const ec = FUNNEL_STAGES.map(s => filtered.filter(r => r[C.ESTADO] === s).length);
@@ -2978,67 +2912,69 @@
       const cd = countBy(filtered, C.CANAL); const ce = topN(cd, 6);
       mkDonut('ch-c-canal', ce.map(e => e[0]), ce.map(e => e[1]), ce.map((e, i) => CANAL_CLR[e[0]] || PALETTE[i]), 'leg-c-canal');
       const pe = topN(countBy(filtered, C.PROGRAMA), 10);
-      mkHBar('ch-c-prog', pe.map(e => trim(e[0], 30)), pe.map(e => e[1]), Array(pe.length).fill('#0ea5e9'), 'wrap-c-prog');
+      mkHBar('ch-c-prog', pe.map(e => trim(e[0], 30)), pe.map(e => e[1]), pe.map((_, i) => i === 0 ? '#E4000B' : '#111827'), 'wrap-c-prog');
       const oe = topN(countBy(filtered, C.ORIGEN), 10);
-      mkHBar('ch-c-origen', oe.map(e => trim(e[0], 28)), oe.map(e => e[1]), Array(oe.length).fill('#2389e6'), 'wrap-c-origen');
+      mkHBar('ch-c-origen', oe.map(e => trim(e[0], 28)), oe.map(e => e[1]), oe.map((_, i) => i === 0 ? '#E4000B' : '#374151'), 'wrap-c-origen');
       const me = Object.entries(countBy(filtered, C.MODALIDAD));
       const mS = { 'distancia': 1, 'presencial': 2, 'semipresencial': 3 };
       me.sort((a, b) => (mS[a[0].toLowerCase()] || 9) - (mS[b[0].toLowerCase()] || 9));
-      mkDonut('ch-c-mod', me.map(e => e[0]), me.map(e => e[1]), me.map(e => MOD_CLR[e[0]] || '#999'), 'leg-c-mod');
+      mkDonut('ch-c-mod', me.map(e => e[0]), me.map(e => e[1]), me.map(e => MOD_CLR[e[0]] || '#6B7280'), 'leg-c-mod');
       const te = Object.entries(countBy(filtered, C.TIPO));
-      mkDonut('ch-c-tipo', te.map(e => e[0]), te.map(e => e[1]), ['#0ea5e9', '#2389e6'], 'leg-c-tipo');
+      mkDonut('ch-c-tipo', te.map(e => e[0]), te.map(e => e[1]), ['#111827', '#E4000B'], 'leg-c-tipo');
       const pre = Object.entries(countBy(filtered, C.PERIODO));
-      mkBar('ch-c-periodo', pre.map(e => e[0]), pre.map(e => e[1]), ['#0ea5e9', '#2389e6', '#f97316']);
+      mkBar('ch-c-periodo', pre.map(e => e[0]), pre.map(e => e[1]), ['#6B7280', '#374151', '#E4000B']);
     }
     function renderComercial() {
       const f4 = filtered.filter(r => ['MATRICULADO', 'INGRESANTE', 'POSTULANTE', 'PREINSCRITO'].includes(r[C.ESTADO]));
       const be = topN(countBy(f4.length ? f4 : filtered, C.BASE), 10);
-      mkHBar('ch-com-base', be.map(e => trim(e[0], 22)), be.map(e => e[1]), Array(be.length).fill('#0ea5e9'), 'wrap-com-base');
+      mkHBar('ch-com-base', be.map(e => trim(e[0], 22)), be.map(e => e[1]), be.map((_, i) => i === 0 ? '#E4000B' : '#111827'), 'wrap-com-base');
       const matD = filtered.filter(r => r[C.ESTADO] === 'MATRICULADO');
       const cme = Object.entries(countBy(matD.length ? matD : filtered, C.CANAL));
       mkDonut('ch-com-canal', cme.map(e => e[0]), cme.map(e => e[1]), cme.map((e, i) => CANAL_CLR[e[0]] || PALETTE[i]), 'leg-com-canal');
       const upe = topN(countBy(filtered.filter(r => r[C.USUARIO_PRE] && r[C.USUARIO_PRE].toString().trim() != ''), C.USUARIO_PRE), 10);
-      mkHBar('ch-com-userpre', upe.map(e => trim(e[0], 22)), upe.map(e => e[1]), Array(upe.length).fill('#f97316'), 'wrap-com-userpre');
+      mkHBar('ch-com-userpre', upe.map(e => trim(e[0], 22)), upe.map(e => e[1]), upe.map((_, i) => i === 0 ? '#E4000B' : '#374151'), 'wrap-com-userpre');
       const re = Object.entries(countBy(filtered, C.RAZON));
-      mkDonut('ch-com-razon', re.map(e => e[0]), re.map(e => e[1]), re.map(e => RAZON_CLR[e[0]] || '#999'), 'leg-com-razon');
+      mkDonut('ch-com-razon', re.map(e => e[0]), re.map(e => e[1]), re.map(e => RAZON_CLR[e[0]] || '#6B7280'), 'leg-com-razon');
       const edades = filtered.map(r => +r[C.EDAD]).filter(e => e > 0 && e < 100);
       const bins = { '≤20': 0, '21-25': 0, '26-30': 0, '31-35': 0, '36-40': 0, '41-45': 0, '46-50': 0, '51+': 0 };
       edades.forEach(e => { if (e <= 20) bins['≤20']++; else if (e <= 25) bins['21-25']++; else if (e <= 30) bins['26-30']++; else if (e <= 35) bins['31-35']++; else if (e <= 40) bins['36-40']++; else if (e <= 45) bins['41-45']++; else if (e <= 50) bins['46-50']++; else bins['51+']++; });
-      mkBar('ch-com-edad', Object.keys(bins), Object.values(bins), Array(8).fill('#2389e6'));
+      mkBar('ch-com-edad', Object.keys(bins), Object.values(bins), Array(8).fill('#111827'));
       const ube = topN(countBy(filtered.filter(r => r[C.USUARIO_BIDIR] && r[C.USUARIO_BIDIR].toString().trim() != ''), C.USUARIO_BIDIR), 8);
-      mkHBar('ch-com-bidir', ube.map(e => trim(e[0], 22)), ube.map(e => e[1]), Array(ube.length).fill('#0ea5e9'), 'wrap-com-bidir');
+      mkHBar('ch-com-bidir', ube.map(e => trim(e[0], 22)), ube.map(e => e[1]), ube.map((_, i) => i === 0 ? '#E4000B' : '#374151'), 'wrap-com-bidir');
     }
     function renderGeografia() {
       const depData = filtered.filter(r => r[C.DEPTO] && r[C.DEPTO].toString().trim() != '');
       const depArr = Object.entries(countBy(depData, C.DEPTO)).sort((a, b) => b[1] - a[1]);
       const total = filtered.length || 1;
-      mkHBar('ch-g-depto', depArr.map(e => e[0]), depArr.map(e => e[1]), depArr.map((_, i) => i === 0 ? '#f97316' : '#0ea5e9'), 'wrap-g-depto');
+      mkHBar('ch-g-depto', depArr.map(e => e[0]), depArr.map(e => e[1]), depArr.map((_, i) => i === 0 ? '#E4000B' : '#111827'), 'wrap-g-depto');
       const tbody = document.getElementById('geo-tbody'); if (!tbody) return;
       const maxC = depArr.length ? depArr[0][1] : 1;
-      tbody.innerHTML = depArr.map(([dep, cnt]) => {
+      tbody.innerHTML = depArr.map(([dep, cnt], idx) => {
         const act = filtered.filter(r => r[C.DEPTO] === dep && r[C.STATUS] === 'Activo').length;
         const mats = filtered.filter(r => r[C.DEPTO] === dep && r[C.ESTADO] === 'MATRICULADO').length;
-        return `<tr><td style="font-weight:600">${dep}</td><td style="text-align:center"><strong>${cnt}</strong></td><td style="text-align:center">${Math.round(cnt / total * 100)}%</td><td style="text-align:center">${act}</td><td style="text-align:center">${mats}</td><td style="width:120px"><div class="geo-mini" style="width:${Math.round(cnt / maxC * 100)}%"></div></td></tr>`;
+        const rank = String(idx + 1).padStart(2, '0');
+        return `<tr><td class="td-rank">${rank}</td><td class="td-label" style="font-weight:600">${dep}</td><td style="text-align:right"><strong>${cnt.toLocaleString()}</strong></td><td style="text-align:right">${Math.round(cnt / total * 100)}%</td><td style="text-align:right">${act.toLocaleString()}</td><td style="text-align:right">${mats.toLocaleString()}</td><td style="width:140px"><div class="geo-mini-track"><div class="geo-mini" style="width:${Math.round(cnt / maxC * 100)}%"></div></div></td></tr>`;
       }).join('');
     }
     function renderBidireccional() {
       const bdD = filtered.filter(r => r[C.USUARIO_BIDIR] && r[C.USUARIO_BIDIR].toString().trim() != '');
       const ube = topN(countBy(bdD, C.USUARIO_BIDIR), 15);
-      mkHBar('ch-b-users', ube.map(e => trim(e[0], 26)), ube.map(e => e[1]), ube.map((_, i) => i === 0 ? '#f97316' : '#0ea5e9'), 'wrap-b-users');
-      mkDonut('ch-b-cob', ['Con gestión bidir.', 'Sin gestión bidir.'], [bdD.length, filtered.length - bdD.length], ['#0ea5e9', '#505a69'], 'leg-b-cob');
+      mkHBar('ch-b-users', ube.map(e => trim(e[0], 26)), ube.map(e => e[1]), ube.map((_, i) => i === 0 ? '#E4000B' : '#111827'), 'wrap-b-users');
+      mkDonut('ch-b-cob', ['Con gestión bidir.', 'Sin gestión bidir.'], [bdD.length, filtered.length - bdD.length], ['#E4000B', '#D1D5DB'], 'leg-b-cob');
       const ec = FUNNEL_STAGES.map(s => bdD.filter(r => r[C.ESTADO] === s).length);
       mkBar('ch-b-funnel', FUNNEL_STAGES.map(s => FUNNEL_LBL[s]), ec, FUNNEL_STAGES.map(s => FUNNEL_CLR[s]));
       const cbe = Object.entries(countBy(bdD, C.CANAL));
       mkDonut('ch-b-canal', cbe.map(e => e[0]), cbe.map(e => e[1]), cbe.map((e, i) => CANAL_CLR[e[0]] || PALETTE[i]), 'leg-b-canal');
       const tbody = document.getElementById('bidir-tbody'); if (!tbody) return;
       const maxC = ube.length ? ube[0][1] : 1;
-      tbody.innerHTML = ube.map(([usr, cnt]) => {
+      tbody.innerHTML = ube.map(([usr, cnt], idx) => {
         const rows = bdD.filter(r => r[C.USUARIO_BIDIR].toString().trim() === usr);
         const act = rows.filter(r => r[C.STATUS] === 'Activo').length;
         const eng = rows.filter(r => r[C.ESTADO] === 'ENGAGEMENT').length;
         const mat = rows.filter(r => r[C.ESTADO] === 'MATRICULADO').length;
         const cm = Object.entries(countBy(rows, C.CANAL)).sort((a, b) => b[1] - a[1])[0];
-        return `<tr><td style="font-weight:600">${trim(usr, 30)}</td><td style="text-align:center"><strong>${cnt}</strong></td><td style="text-align:center">${act}</td><td style="text-align:center">${eng}</td><td style="text-align:center">${mat}</td><td style="text-align:center">${cm ? cm[0] : '—'}</td><td style="width:120px"><div class="geo-mini" style="width:${Math.round(cnt / maxC * 100)}%;background:#505A69"></div></td></tr>`;
+        const rank = String(idx + 1).padStart(2, '0');
+        return `<tr><td class="td-rank">${rank}</td><td class="td-label" style="font-weight:600">${trim(usr, 30)}</td><td style="text-align:right"><strong>${cnt.toLocaleString()}</strong></td><td style="text-align:right">${act.toLocaleString()}</td><td style="text-align:right">${eng.toLocaleString()}</td><td style="text-align:right">${mat.toLocaleString()}</td><td class="td-label">${cm ? cm[0] : '—'}</td><td style="width:140px"><div class="geo-mini-track"><div class="geo-mini" style="width:${Math.round(cnt / maxC * 100)}%;background:#111827"></div></div></td></tr>`;
       }).join('');
     }
 
@@ -3394,10 +3330,111 @@
     }
 
     // ===== EXCEL =====
+    function showUploadError(title, items = []) {
+      const box = document.getElementById('uploadError');
+      if (!box) {
+        alert(title + (items.length ? '\n- ' + items.join('\n- ') : ''));
+        return;
+      }
+      const listHtml = items.length
+        ? `<ul>${items.map(it => `<li>${it}</li>`).join('')}</ul>`
+        : '';
+      box.innerHTML = `<div class="up-err-title">${title}</div>${listHtml}`;
+      box.style.display = 'block';
+    }
+
+    function hideUploadError() {
+      const box = document.getElementById('uploadError');
+      if (box) {
+        box.innerHTML = '';
+        box.style.display = 'none';
+      }
+    }
+
+    function buildAliasLookup() {
+      const lookup = {};
+      Object.entries(HEADER_ALIASES).forEach(([internalName, variants]) => {
+        variants.forEach(variant => {
+          lookup[variant.trim().toLowerCase()] = internalName;
+        });
+      });
+      return lookup;
+    }
+
+    function resolveHeaderKey(rawHeader, aliasLookup) {
+      const trimmed = String(rawHeader || '').trim();
+      const lower = trimmed.toLowerCase();
+      if (aliasLookup[lower]) return aliasLookup[lower];
+      return trimmed;
+    }
+
     function processExcel(wb) {
+      hideUploadError();
+      const fi = document.getElementById('fileInput');
+      if (!wb || !wb.SheetNames || wb.SheetNames.length === 0) {
+        if (fi) fi.value = '';
+        showUploadError('El archivo Excel no contiene hojas válidas.');
+        return;
+      }
+
       const ws = wb.Sheets[wb.SheetNames[0]];
+      const headerRows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+      if (!headerRows || headerRows.length === 0) {
+        if (fi) fi.value = '';
+        showUploadError('El archivo Excel está vacío.');
+        return;
+      }
+
+      const rawHeaders = headerRows[0].map(h => String(h || '').trim()).filter(Boolean);
+      if (rawHeaders.length === 0) {
+        if (fi) fi.value = '';
+        showUploadError('No se encontraron cabeceras en la primera fila del archivo Excel.');
+        return;
+      }
+
+      const aliasLookup = buildAliasLookup();
+      const resolvedHeaders = rawHeaders.map(h => resolveHeaderKey(h, aliasLookup));
+      const resolvedSet = new Set(resolvedHeaders);
+      const resolvedLowerList = resolvedHeaders.map(h => h.toLowerCase());
+
+      // Validar columnas requeridas
+      const missingCols = [];
+      REQUIRED_COLUMNS.forEach(col => {
+        let found = resolvedSet.has(col.key);
+        if (!found && col.matchPrefix) {
+          found = resolvedLowerList.some(h => h.startsWith(col.matchPrefix));
+        }
+        if (!found) {
+          const acceptedStr = col.accepted.map(a => `"${a}"`).join(' o ');
+          missingCols.push(`${col.label} (esperado: ${acceptedStr})`);
+        }
+      });
+
+      if (missingCols.length > 0) {
+        if (fi) fi.value = '';
+        showUploadError(
+          'Faltan columnas requeridas en el archivo Excel. No se cargaron datos:',
+          missingCols
+        );
+        return;
+      }
+
       const raw = XLSX.utils.sheet_to_json(ws, { defval: '', raw: true });
-      allData = raw.map(row => {
+      if (!raw || raw.length === 0) {
+        if (fi) fi.value = '';
+        showUploadError('El archivo Excel no contiene filas de datos.');
+        return;
+      }
+
+      allData = raw.map(origRow => {
+        const row = {};
+        Object.entries(origRow).forEach(([k, v]) => {
+          const mappedKey = resolveHeaderKey(k, aliasLookup);
+          if (!(mappedKey in row) || row[mappedKey] === '') {
+            row[mappedKey] = v;
+          }
+        });
+
         if (row[C.GENERO] === 'Femenimo') row[C.GENERO] = 'Femenino';
         if (row[C.PERIODO] === undefined || row[C.PERIODO] === '') {
           const altKey = Object.keys(row).find(k => k.trim().toLowerCase().startsWith('periodo'));
@@ -3419,7 +3456,21 @@
       document.getElementById('app').style.display = 'flex';
       applyFilters();
     }
-    function loadFile(file) { const r = new FileReader(); r.onload = e => { const wb = XLSX.read(e.target.result, { type: 'binary' }); processExcel(wb); }; r.readAsBinaryString(file); }
+    function loadFile(file) {
+      hideUploadError();
+      const r = new FileReader();
+      r.onload = e => {
+        try {
+          const wb = XLSX.read(e.target.result, { type: 'binary' });
+          processExcel(wb);
+        } catch (err) {
+          const fi = document.getElementById('fileInput');
+          if (fi) fi.value = '';
+          showUploadError('Error al leer el archivo Excel. Verifica que sea un archivo .xlsx o .xls válido.', [err.message || String(err)]);
+        }
+      };
+      r.readAsBinaryString(file);
+    }
 
     // ===== NAV =====
     const viewNames = { resumen: 'Resumen general', avance: 'Avance por semanas', captacion: 'Oportunidades — Captación', comercial: 'Matriculados — Comercial', geografia: 'Geografía', bidireccional: 'Bidireccional' };
@@ -3457,8 +3508,9 @@
       fi.addEventListener('change', e => { if (e.target.files[0]) loadFile(e.target.files[0]); });
       document.getElementById('btnSelect').addEventListener('click', () => fi.click());
       document.getElementById('btnReUp').addEventListener('click', () => {
+        hideUploadError();
         document.getElementById('app').style.display = 'none';
-        document.getElementById('uploadScreen').style.display = 'flex';
+        document.getElementById('uploadScreen').style.display = 'grid';
         Object.values(charts).forEach(c => c.destroy()); charts = {}; allData = []; filtered = []; fi.value = '';
         activeDateFilter = { start: null, end: null }; dpUpdateBtnLabel();
       });
@@ -3474,47 +3526,16 @@
 
       initDpListeners();
 
-      // Theme Toggle
-      const btnTheme = document.getElementById('btnThemeToggle');
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
-      function applyTheme(isDark) {
-        document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-        localStorage.setItem('lumine_theme', isDark ? 'dark' : 'light');
-
-        Chart.defaults.color = isDark ? '#a0a0a0' : '#444444';
-        Chart.defaults.borderColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)';
-        Chart.defaults.elements.bar.borderWidth = 0;
-        Chart.defaults.elements.bar.borderColor = 'transparent';
-        Chart.defaults.elements.arc.borderColor = isDark ? '#1c1c1c' : '#fff';
-        Chart.defaults.elements.arc.borderWidth = 2;
-        Chart.defaults.plugins = Chart.defaults.plugins || {};
-        Chart.defaults.plugins.datalabels = Chart.defaults.plugins.datalabels || {};
-        Chart.defaults.plugins.datalabels.color = isDark ? '#a0a0a0' : '#444444';
-
-        // Request chart rerender if they exist
-        if (allData.length > 0) {
-          // Small timeout to ensure CSS variable is applied to DOM before Chart reads it
-          setTimeout(() => renderAll(), 50);
-        }
-      }
-
-      btnTheme.addEventListener('click', () => {
-        const d = document.documentElement.getAttribute('data-theme') === 'dark';
-        applyTheme(!d);
-      });
-
-      const savedTheme = localStorage.getItem('lumine_theme');
-      if (savedTheme) {
-        applyTheme(savedTheme === 'dark');
-      } else {
-        applyTheme(true); // default dark on first load
-      }
-
-      // Pulse animation 3 times on initial load to draw attention to the toggle
-      btnTheme.classList.add('theme-pulse');
-      btnTheme.addEventListener('animationend', () => {
-        btnTheme.classList.remove('theme-pulse');
-      }, { once: true });
+      // Editorial Swiss Grid Light Mode Chart Defaults
+      Chart.defaults.color = '#6B7280';
+      Chart.defaults.borderColor = '#E5E7EB';
+      Chart.defaults.elements.bar.borderWidth = 0;
+      Chart.defaults.elements.bar.borderColor = 'transparent';
+      Chart.defaults.elements.arc.borderColor = '#FFFFFF';
+      Chart.defaults.elements.arc.borderWidth = 2;
+      Chart.defaults.plugins = Chart.defaults.plugins || {};
+      Chart.defaults.plugins.datalabels = Chart.defaults.plugins.datalabels || {};
+      Chart.defaults.plugins.datalabels.color = '#374151';
 
       // Date picker
 
@@ -4139,7 +4160,6 @@
       }
 
       // Draw Chart
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       const c = document.getElementById('ch-avance');
       if (!c) return;
       if (charts['ch-avance']) charts['ch-avance'].destroy();
@@ -4148,12 +4168,12 @@
         {
           label: 'REAL',
           data: dReal,
-          borderColor: '#f97316',
+          borderColor: '#E4000B',
           backgroundColor: 'transparent',
           borderWidth: 2,
           pointRadius: 0,
           pointHoverRadius: 4,
-          tension: 0.4
+          tension: 0.25
         }
       ];
 
@@ -4161,12 +4181,13 @@
         datasets.push({
           label: 'META',
           data: dMeta,
-          borderColor: '#0ea5e9',
+          borderColor: '#111827',
           backgroundColor: 'transparent',
           borderWidth: 2,
+          borderDash: [4, 4],
           pointRadius: 0,
           pointHoverRadius: 4,
-          tension: 0.4
+          tension: 0.25
         });
       }
 
@@ -4188,13 +4209,13 @@
             x: {
               grid: { color: Chart.defaults.borderColor },
               ticks: {
-                font: { family: "-apple-system, sans-serif", size: 9 },
+                font: { family: "'JetBrains Mono', monospace", size: 10.5 },
                 maxRotation: 45,
                 minRotation: 45,
                 autoSkip: false
               }
             },
-            y: { grid: { color: Chart.defaults.borderColor }, beginAtZero: true, ticks: { font: { family: "-apple-system, sans-serif", size: 11 } } }
+            y: { grid: { color: Chart.defaults.borderColor }, beginAtZero: true, ticks: { font: { family: "'JetBrains Mono', monospace", size: 11.5 } } }
           }
         }
       });
@@ -4361,19 +4382,14 @@
         let tfoot = document.getElementById('avp-tfoot');
         if (!tfoot) throw new Error("avp-tfoot not found");
         let tfootHtml = `<tr>
-            <td style="text-align:left; color: #ffffff !important;">ACUMULADO</td>`;
+              <td style="text-align:left; color: #ffffff !important;">ACUMULADO</td>`;
 
         if (!isAcum) {
           sumDays.forEach(c => {
-            tfootHtml += `<td style="background:#000; color: #ffffff !important;">${c}</td>`;
+            tfootHtml += `<td style="background:#111827; color: #ffffff !important;">${c}</td>`;
           });
         }
-        tfootHtml += `<td style="background:#000; color: #ffffff !important;">${sumTotal}</td></tr>`;
-
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (isDark) {
-          tfootHtml = tfootHtml.replace(/#000/g, '#222');
-        }
+        tfootHtml += `<td style="background:#111827; color: #ffffff !important;">${sumTotal}</td></tr>`;
 
         tfoot.innerHTML = tfootHtml;
 
@@ -4381,10 +4397,8 @@
         let cBar = document.getElementById('ch-avp-bar');
         if (cBar) {
           if (charts['avp_bar']) { charts['avp_bar'].destroy(); }
-          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-          const txtColor = isDark ? '#e5e7eb' : '#374151';
-          const gridColor = isDark ? '#374151' : '#e5e7eb';
-          // Use same color as Avance Diario de Leads (slate)
+          const txtColor = '#374151';
+          const gridColor = '#E5E7EB';
 
           charts['avp_bar'] = new Chart(cBar, {
             type: 'bar',
@@ -4393,9 +4407,9 @@
               datasets: [{
                 label: 'Total Leads',
                 data: chartTotals,
-                backgroundColor: 'rgba(100, 116, 139, 0.6)',
-                borderRadius: 4,
-                maxBarThickness: 40
+                backgroundColor: chartProgs.map((_, i) => i === 0 ? '#E4000B' : '#111827'),
+                borderRadius: 0,
+                maxBarThickness: 32
               }]
             },
             options: {
@@ -4403,25 +4417,26 @@
               responsive: true,
               maintainAspectRatio: false,
               plugins: {
+                tooltip: BASE_TT,
                 legend: { display: false },
                 datalabels: {
                   align: 'right',
                   anchor: 'end',
                   color: txtColor,
-                  font: { weight: 'bold' }
+                  font: { family: "'JetBrains Mono', monospace", size: 11.5, weight: '600' }
                 }
               },
               scales: {
                 x: {
                   grid: { color: gridColor },
-                  ticks: { color: txtColor }
+                  ticks: { color: txtColor, font: { family: "'JetBrains Mono', monospace", size: 11.5 } }
                 },
                 y: {
                   grid: { display: false },
-                  ticks: { color: txtColor }
+                  ticks: { color: txtColor, font: { family: "'Inter', sans-serif", size: 11.5 } }
                 }
               },
-              layout: { padding: { right: 40 } }
+              layout: { padding: { right: 44 } }
             }
           });
         }
@@ -4618,19 +4633,14 @@
         let tfoot = document.getElementById('avo-tfoot');
         if (!tfoot) return;
         let tfootHtml = `<tr>
-            <td style="text-align:left; color: #ffffff !important;">ACUMULADO</td>`;
+              <td style="text-align:left; color: #ffffff !important;">ACUMULADO</td>`;
 
         if (!isAcum) {
           sumDays.forEach(c => {
-            tfootHtml += `<td style="background:#000; color: #ffffff !important;">${c}</td>`;
+            tfootHtml += `<td style="background:#111827; color: #ffffff !important;">${c}</td>`;
           });
         }
-        tfootHtml += `<td style="background:#000; color: #ffffff !important;">${sumTotal}</td></tr>`;
-
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (isDark) {
-          tfootHtml = tfootHtml.replace(/#000/g, '#222');
-        }
+        tfootHtml += `<td style="background:#111827; color: #ffffff !important;">${sumTotal}</td></tr>`;
 
         tfoot.innerHTML = tfootHtml;
       } catch (e) {
@@ -4794,7 +4804,7 @@
         let metaDisplay = hasPeriodMetas ? (metaVal || 0) : '—';
 
         let rowHtml = `<td style="text-align:left; font-weight:600;">${mod}</td>
-        <td style="font-weight:600; color:var(--text-dark);">${metaDisplay}</td>`;
+          <td style="font-weight:600; color:var(--text-dark);">${metaDisplay}</td>`;
 
         if (!isAcum) {
           for (let i = 0; i < 7; i++) {
@@ -4811,20 +4821,18 @@
 
       let totalAvc = (hasPeriodMetas && sumMetas > 0) ? Math.round((sumTotal / sumMetas) * 100) + '%' : '—';
       let sumMetaDisplay = (hasPeriodMetas && sumMetas > 0) ? sumMetas.toLocaleString() : (hasPeriodMetas ? '0' : '—');
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      let metaBg = (hasPeriodMetas && sumMetas > 0) ? '#dc2626' : (isDark ? '#374151' : '#475569');
+      let metaBg = (hasPeriodMetas && sumMetas > 0) ? '#E4000B' : '#374151';
 
       let tfoot = document.getElementById('avd-tfoot');
       let tfootHtml = `<tr>
-        <td style="text-align:left; color: #ffffff !important;">ACUMULADO</td><td style="background:${metaBg}; color: #ffffff !important;">${sumMetaDisplay}</td>`;
+          <td style="text-align:left; color: #ffffff !important;">ACUMULADO</td><td style="background:${metaBg}; color: #ffffff !important;">${sumMetaDisplay}</td>`;
 
       if (!isAcum) {
         for (let i = 0; i < 7; i++) {
-          tfootHtml += `<td style="background:#000; color: #ffffff !important;">${sumDays[i]}</td>`;
+          tfootHtml += `<td style="background:#111827; color: #ffffff !important;">${sumDays[i]}</td>`;
         }
       }
-      tfootHtml += `<td style="background:#000; color: #ffffff !important;">${sumTotal}</td><td style="background:#000; color: #ffffff !important;">${totalAvc}</td></tr>`;
-      if (isDark) { tfootHtml = tfootHtml.replace(/#000/g, '#222'); }
+      tfootHtml += `<td style="background:#111827; color: #ffffff !important;">${sumTotal}</td><td style="background:#111827; color: #ffffff !important;">${totalAvc}</td></tr>`;
       tfoot.innerHTML = tfootHtml;
 
       // CHART LOGIC
@@ -4836,17 +4844,16 @@
         c.parentElement.style.display = isAcum ? 'none' : 'block';
         if (isAcum) return;
 
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const txtColor = isDark ? '#e5e7eb' : '#374151';
-        const gridColor = isDark ? '#374151' : '#e5e7eb';
+        const txtColor = '#374151';
+        const gridColor = '#E5E7EB';
 
         let labelArr = dates.map(d => formatD(d));
         let ds = [];
 
         const colors = {
-          'DISTANCIA': 'rgba(100, 116, 139, 0.6)',
-          'PRESENCIAL': 'rgba(148, 163, 184, 0.6)',
-          'SEMIPRESENCIAL': 'rgba(203, 213, 225, 0.6)'
+          'DISTANCIA': '#111827',
+          'PRESENCIAL': '#4B5563',
+          'SEMIPRESENCIAL': '#9CA3AF'
         };
 
         // Find row data from table body directly to be easy
@@ -4863,9 +4870,9 @@
               type: 'bar',
               label: mod,
               data: data,
-              backgroundColor: colors[mod.toUpperCase()] || 'rgba(148, 163, 184, 0.6)',
-              borderRadius: 4,
-              maxBarThickness: 40
+              backgroundColor: colors[mod.toUpperCase()] || '#9CA3AF',
+              borderRadius: 0,
+              maxBarThickness: 36
             });
           }
         });
@@ -4875,18 +4882,19 @@
           type: 'line',
           label: 'TOTAL DIARIO',
           data: sumDays,
-          borderColor: '#f97316',
+          borderColor: '#E4000B',
           backgroundColor: 'transparent',
           borderWidth: 2,
-          pointRadius: 0,
+          pointRadius: 2,
+          pointBackgroundColor: '#E4000B',
           pointHoverRadius: 4,
-          tension: 0.4,
+          tension: 0.2,
           fill: false,
           datalabels: {
             align: 'top',
             anchor: 'end',
             color: txtColor,
-            font: { weight: 'bold' }
+            font: { family: "'JetBrains Mono', monospace", size: 11.5, weight: '600' }
           }
         });
 
@@ -4903,16 +4911,17 @@
                 beginAtZero: true,
                 stacked: true,
                 grid: { color: gridColor },
-                ticks: { color: txtColor }
+                ticks: { color: txtColor, font: { family: "'JetBrains Mono', monospace", size: 11.5 } }
               },
               x: {
                 stacked: true,
                 grid: { display: false },
-                ticks: { color: txtColor }
+                ticks: { color: txtColor, font: { family: "'JetBrains Mono', monospace", size: 11.5 } }
               }
             },
             plugins: {
-              legend: { labels: { color: txtColor } },
+              tooltip: BASE_TT,
+              legend: { labels: { color: txtColor, font: { family: "'Inter', sans-serif", size: 11.5 } } },
               datalabels: {
                 display: function (context) {
                   return context.dataset.type === 'line';
@@ -5037,21 +5046,21 @@
           const numConv = parseFloat(convVal) || 0;
           const convPct = (numConv > 0) ? Math.round((st.l / numConv) * 100) + '%' : '0%';
           convCells = `
-                <td><input type="text" inputmode="numeric" class="avd-meta-in" data-key="${k}" value="${convVal}" style="width:100%;"></td>
-                <td style="font-weight:bold;">${convPct}</td>
-            `;
+                  <td><input type="text" inputmode="numeric" class="avd-meta-in" data-key="${k}" value="${convVal}" style="width:100%;"></td>
+                  <td style="font-weight:bold;">${convPct}</td>
+              `;
         }
         return `
-            <tr>
-                <td style="text-align:left; font-weight:600;">${d.label}</td>
-                ${convCells}
-                <td>${st.l}</td>
-                <td>${st.mql}</td>
-                <td>${pct(st.mql, st.l)}</td>
-                <td>${st.mat}</td>
-                <td style="font-weight:bold;">${pctMat(st.mat, st.mql)}</td>
-            </tr>
-        `;
+              <tr>
+                  <td style="text-align:left; font-weight:600;">${d.label}</td>
+                  ${convCells}
+                  <td>${st.l}</td>
+                  <td>${st.mql}</td>
+                  <td>${pct(st.mql, st.l)}</td>
+                  <td>${st.mat}</td>
+                  <td style="font-weight:bold;">${pctMat(st.mat, st.mql)}</td>
+              </tr>
+          `;
       }).join('');
 
       document.querySelectorAll('#avf-tbody .avd-meta-in').forEach(inp => {
@@ -5151,13 +5160,13 @@
       tbody.innerHTML = funnelDefs.filter(d => !d.hideIfZero || stats[d.key].l > 0).map(d => {
         const st = stats[d.key];
         return `
-            <tr>
-                <td style="text-align:left; font-weight:600;">${d.label}</td>
-                <td>${st.l}</td>
-                <td>${st.mql}</td>
-                <td>${pct(st.mql, st.l)}</td>
-            </tr>
-        `;
+              <tr>
+                  <td style="text-align:left; font-weight:600;">${d.label}</td>
+                  <td>${st.l}</td>
+                  <td>${st.mql}</td>
+                  <td>${pct(st.mql, st.l)}</td>
+              </tr>
+          `;
       }).join('');
     }
 
@@ -5223,9 +5232,8 @@
       const mMql = mqlSel ? mqlSel.value : 'TOTAL';
       const selMes = mesSel ? mesSel.value : 'Acumulado';
 
-      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-      const txtColor = isDark ? '#f3f4f6' : '#374151';
-      const gridColor = isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.08)';
+      const txtColor = '#374151';
+      const gridColor = '#E5E7EB';
 
       const isMat = (r) => String(r[C.ESTADO] || '').trim().toUpperCase() === 'MATRICULADO';
       const isPreOrPost = (r) => ['PREINSCRITO', 'POSTULANTE', 'INGRESANTE', 'MATRICULADO'].includes(String(r[C.ESTADO] || '').trim().toUpperCase());
@@ -5334,9 +5342,9 @@
           data: {
             labels: mLabels,
             datasets: [
-              { label: 'Leads Web', data: mLeads, backgroundColor: '#64748b', borderRadius: 3 },
-              { label: 'Leads MQL', data: mMqls, backgroundColor: '#94a3b8', borderRadius: 3 },
-              { label: 'Matrículas', data: mMats, backgroundColor: '#f97316', borderRadius: 3 }
+              { label: 'Leads Web', data: mLeads, backgroundColor: '#374151', borderRadius: 0 },
+              { label: 'Leads MQL', data: mMqls, backgroundColor: '#9CA3AF', borderRadius: 0 },
+              { label: 'Matrículas', data: mMats, backgroundColor: '#E4000B', borderRadius: 0 }
             ]
           },
           options: {
@@ -5344,24 +5352,25 @@
             maintainAspectRatio: false,
             layout: { padding: { top: 20 } },
             plugins: {
+              tooltip: BASE_TT,
               legend: { display: false },
               datalabels: {
                 anchor: 'end',
                 align: 'top',
                 color: txtColor,
-                font: { size: 9, weight: 'bold' },
+                font: { family: "'JetBrains Mono', monospace", size: 10.5, weight: '600' },
                 formatter: v => v > 0 ? v : ''
               }
             },
             scales: {
               x: {
                 grid: { display: false },
-                ticks: { color: txtColor }
+                ticks: { color: txtColor, font: { family: "'Inter', sans-serif", size: 11.5 } }
               },
               y: {
                 beginAtZero: true,
                 grid: { color: gridColor },
-                ticks: { color: txtColor }
+                ticks: { color: txtColor, font: { family: "'JetBrains Mono', monospace", size: 11.5 } }
               }
             }
           }
@@ -5374,7 +5383,7 @@
         if (charts['ch-avw-funnel']) charts['ch-avw-funnel'].destroy();
         const fLabels = ['1. Leads Web', '2. Leads MQL', '3. Postulantes', '4. Matriculados'];
         const fVals = [totLeads, totMql, totPost, totMat];
-        const fColors = ['#334155', '#64748b', '#94a3b8', '#f97316'];
+        const fColors = ['#111827', '#374151', '#6B7280', '#E4000B'];
 
         charts['ch-avw-funnel'] = new Chart(chFunnel, {
           type: 'bar',
@@ -5383,21 +5392,22 @@
             datasets: [{
               data: fVals,
               backgroundColor: fColors,
-              borderRadius: 4
+              borderRadius: 0
             }]
           },
           options: {
             indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { right: 65 } },
+            layout: { padding: { right: 75 } },
             plugins: {
+              tooltip: BASE_TT,
               legend: { display: false },
               datalabels: {
                 anchor: 'end',
                 align: 'right',
                 color: txtColor,
-                font: { size: 10, weight: 'bold' },
+                font: { family: "'JetBrains Mono', monospace", size: 11, weight: '600' },
                 formatter: (val) => `${val} (${pct(val, totLeads)})`
               }
             },
@@ -5405,11 +5415,11 @@
               x: {
                 beginAtZero: true,
                 grid: { color: gridColor },
-                ticks: { color: txtColor }
+                ticks: { color: txtColor, font: { family: "'JetBrains Mono', monospace", size: 11.5 } }
               },
               y: {
                 grid: { display: false },
-                ticks: { color: txtColor }
+                ticks: { color: txtColor, font: { family: "'Inter', sans-serif", size: 11.5 } }
               }
             }
           }
@@ -5451,14 +5461,14 @@
               {
                 label: 'Instituto',
                 data: instLeadsByP,
-                backgroundColor: '#475569',
-                borderRadius: 3
+                backgroundColor: '#111827',
+                borderRadius: 0
               },
               {
                 label: 'Escuela Continental',
                 data: escLeadsByP,
-                backgroundColor: '#94a3b8',
-                borderRadius: 3
+                backgroundColor: '#9CA3AF',
+                borderRadius: 0
               }
             ]
           },
@@ -5467,24 +5477,25 @@
             maintainAspectRatio: false,
             layout: { padding: { top: 20 } },
             plugins: {
+              tooltip: BASE_TT,
               legend: { display: false },
               datalabels: {
                 anchor: 'end',
                 align: 'top',
                 color: txtColor,
-                font: { size: 9, weight: 'bold' },
+                font: { family: "'JetBrains Mono', monospace", size: 10.5, weight: '600' },
                 formatter: v => v > 0 ? v : ''
               }
             },
             scales: {
               x: {
                 grid: { display: false },
-                ticks: { color: txtColor }
+                ticks: { color: txtColor, font: { family: "'JetBrains Mono', monospace", size: 11.5 } }
               },
               y: {
                 beginAtZero: true,
                 grid: { color: gridColor },
-                ticks: { color: txtColor }
+                ticks: { color: txtColor, font: { family: "'JetBrains Mono', monospace", size: 11.5 } }
               }
             }
           }
@@ -5505,22 +5516,23 @@
           data: {
             labels: cLabels,
             datasets: [
-              { label: 'Leads Web', data: cLeads, backgroundColor: '#64748b', borderRadius: 3 },
-              { label: 'Matrículas', data: cMats, backgroundColor: '#f97316', borderRadius: 3 }
+              { label: 'Leads Web', data: cLeads, backgroundColor: '#374151', borderRadius: 0 },
+              { label: 'Matrículas', data: cMats, backgroundColor: '#E4000B', borderRadius: 0 }
             ]
           },
           options: {
             indexAxis: 'y',
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { right: 35 } },
+            layout: { padding: { right: 40 } },
             plugins: {
+              tooltip: BASE_TT,
               legend: { display: false },
               datalabels: {
                 anchor: 'end',
                 align: 'right',
                 color: txtColor,
-                font: { size: 9, weight: 'bold' },
+                font: { family: "'JetBrains Mono', monospace", size: 10.5, weight: '600' },
                 formatter: v => v > 0 ? v : ''
               }
             },
@@ -5528,11 +5540,11 @@
               x: {
                 beginAtZero: true,
                 grid: { color: gridColor },
-                ticks: { color: txtColor }
+                ticks: { color: txtColor, font: { family: "'JetBrains Mono', monospace", size: 11.5 } }
               },
               y: {
                 grid: { display: false },
-                ticks: { color: txtColor }
+                ticks: { color: txtColor, font: { family: "'Inter', sans-serif", size: 11.5 } }
               }
             }
           }
@@ -5547,17 +5559,17 @@
           tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:18px; color:var(--muted);">No se encontraron leads de Portal Web con los filtros seleccionados.</td></tr>`;
         } else {
           tbody.innerHTML = top5.map((p, idx) => `
-                <tr>
-                    <td style="font-weight:700; color:var(--muted);">${idx + 1}</td>
-                    <td style="text-align:left; font-weight:600;">${p.name}</td>
-                    <td><span class="vbadge" style="background:${p.unidad === 'Escuela' ? 'rgba(71,85,105,0.12)' : 'rgba(148,163,184,0.2)'}; color:${p.unidad === 'Escuela' ? (isDark ? '#cbd5e1' : '#334155') : (isDark ? '#e2e8f0' : '#475569')}; font-size:11px; padding:2px 8px; border-radius:4px;">${p.unidad}</span></td>
-                    <td style="font-weight:700;">${p.leads}</td>
-                    <td>${p.mql}</td>
-                    <td>${pct(p.mql, p.leads)}</td>
-                    <td style="font-weight:700; color:${isDark ? '#fb923c' : '#ea580c'};">${p.mat}</td>
-                    <td style="font-weight:600;">${pct(p.mat, p.leads)}</td>
-                </tr>
-            `).join('');
+                  <tr>
+                      <td class="td-rank">${String(idx + 1).padStart(2, '0')}</td>
+                      <td class="td-label" style="text-align:left; font-weight:600;">${p.name}</td>
+                      <td><span class="vbadge ${p.unidad === 'Escuela' ? 'vb-navy' : 'vb-accent'}">${p.unidad}</span></td>
+                      <td style="font-weight:700;">${p.leads}</td>
+                      <td>${p.mql}</td>
+                      <td>${pct(p.mql, p.leads)}</td>
+                      <td style="font-weight:700; color:var(--primary);">${p.mat}</td>
+                      <td style="font-weight:600;">${pct(p.mat, p.leads)}</td>
+                  </tr>
+              `).join('');
         }
       }
 
@@ -5634,17 +5646,17 @@
               : `${curLeads}`;
 
             return `
-                    <tr>
-                        <td style="font-weight:700; color:var(--muted);">${realRank > 0 ? '#' + realRank : idx + 1}</td>
-                        <td style="text-align:left; font-weight:600;">${p.name}</td>
-                        <td><span class="vbadge" style="background:${p.unidad === 'Escuela' ? 'rgba(71,85,105,0.12)' : 'rgba(148,163,184,0.2)'}; color:${p.unidad === 'Escuela' ? (isDark ? '#cbd5e1' : '#334155') : (isDark ? '#e2e8f0' : '#475569')}; font-size:11px; padding:2px 8px; border-radius:4px;">${p.unidad}</span></td>
-                        <td style="font-weight:700;">${leadsDisplay}</td>
-                        <td>${curMql}</td>
-                        <td>${pct(curMql, curLeads)}</td>
-                        <td style="font-weight:700; color:${isDark ? '#fb923c' : '#ea580c'};">${curMat}</td>
-                        <td style="font-weight:600;">${pct(curMat, curLeads)}</td>
-                    </tr>
-                `;
+                      <tr>
+                          <td class="td-rank">${realRank > 0 ? String(realRank).padStart(2, '0') : String(idx + 1).padStart(2, '0')}</td>
+                          <td class="td-label" style="text-align:left; font-weight:600;">${p.name}</td>
+                          <td><span class="vbadge ${p.unidad === 'Escuela' ? 'vb-navy' : 'vb-accent'}">${p.unidad}</span></td>
+                          <td style="font-weight:700;">${leadsDisplay}</td>
+                          <td>${curMql}</td>
+                          <td>${pct(curMql, curLeads)}</td>
+                          <td style="font-weight:700; color:var(--primary);">${curMat}</td>
+                          <td style="font-weight:600;">${pct(curMat, curLeads)}</td>
+                      </tr>
+                  `;
           }).join('');
         }
       }
